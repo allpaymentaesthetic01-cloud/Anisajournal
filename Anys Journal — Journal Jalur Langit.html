@@ -1,0 +1,3808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0284c7" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Anys Journal" />
+  <title>Anys Journal — Journal Jalur Langit</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+            'card': '0 4px 20px -4px rgba(15, 23, 42, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-app: #f0f9ff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e0f2fe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-text: #ffffff;
+      --border-color: #bae6fd;
+      --badge-bg: #f0f9ff;
+      --badge-text: #0369a1;
+    }
+
+    [data-theme="sky"] {
+      --bg-app: #f0f9ff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e0f2fe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-text: #ffffff;
+      --border-color: #bae6fd;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+    }
+
+    [data-theme="pink"] {
+      --bg-app: #fdf2f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #fce7f3;
+      --text-main: #271522;
+      --text-muted: #6b4c5e;
+      --accent: #db2777;
+      --accent-hover: #be185d;
+      --accent-soft: #fce7f3;
+      --accent-text: #ffffff;
+      --border-color: #fbcfe8;
+      --badge-bg: #fce7f3;
+      --badge-text: #9d174d;
+    }
+
+    [data-theme="emerald"] {
+      --bg-app: #ecfdf5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #d1fae5;
+      --text-main: #06281e;
+      --text-muted: #3f6255;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #d1fae5;
+      --accent-text: #ffffff;
+      --border-color: #a7f3d0;
+      --badge-bg: #d1fae5;
+      --badge-text: #065f46;
+    }
+
+    [data-theme="midnight"] {
+      --bg-app: #090d16;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: #172554;
+      --accent-text: #090d16;
+      --border-color: #1e293b;
+      --badge-bg: #1e293b;
+      --badge-text: #7dd3fc;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .app-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .app-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .app-muted {
+      color: var(--text-muted);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      transition: all 0.2s ease;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .badge-accent {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border-color: var(--border-color);
+    }
+
+    .nav-active {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease forwards;
+    }
+
+    .drag-over {
+      outline: 2px dashed var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Custom range slider */
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 sm:pb-28">
+
+  <!-- Toast / Status Banner Notification -->
+  <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 app-surface border-b backdrop-blur-md bg-opacity-95">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Left: Logo & Brand Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl btn-accent flex items-center justify-center font-bold text-base shrink-0 shadow-sm" aria-hidden="true">
+          AJ
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-bold text-sm sm:text-base tracking-tight truncate" id="headerAppTitle">Anys Journal</h1>
+            <span class="hidden md:inline-block text-[11px] px-2 py-0.5 rounded-full badge-accent border font-medium">Offline Ready</span>
+          </div>
+          <p class="text-[11px] sm:text-xs app-muted truncate" id="headerSubtitle">Journal Jalur Langit</p>
+        </div>
+      </div>
+
+      <!-- Right: Language Switcher + Streak & Profile -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- ID / EN Switcher -->
+        <div class="flex items-center app-subtle border rounded-xl p-0.5 text-xs font-semibold" role="group" aria-label="Language switcher">
+          <button type="button" onclick="setLanguage('id')" id="langBtnId" class="px-2 py-1 rounded-lg transition-all">ID</button>
+          <button type="button" onclick="setLanguage('en')" id="langBtnEn" class="px-2 py-1 rounded-lg transition-all">EN</button>
+        </div>
+
+        <!-- Streak Pill -->
+        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl badge-accent border text-xs font-semibold whitespace-nowrap" id="headerStreakBadge" title="Siklus Ikhtiar">
+          <span>🔥</span>
+          <span id="headerStreakText">30 Hari</span>
+        </div>
+
+        <!-- Mini Avatar Shortcut to Profile/Settings -->
+        <button type="button" onclick="openProfileModal()" class="flex items-center gap-1.5 p-1 pr-2 rounded-full app-subtle border hover:opacity-90 transition" title="Profil & Avatar">
+          <div id="headerAvatarContainer" class="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center text-xs font-bold btn-accent shrink-0"></div>
+          <span class="hidden sm:inline text-xs font-semibold max-w-[72px] truncate" id="headerUserName">Alifia</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- ==================== TAB 1: BERANDA ==================== -->
+    <section id="tab-beranda" class="tab-panel space-y-5 animate-fade-in">
+      <!-- Greeting & Cycle Hero Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Personal Greeting Card -->
+        <div class="lg:col-span-5 app-surface border rounded-3xl p-4 sm:p-5 shadow-card flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="homeAvatarContainer" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden flex items-center justify-center text-lg font-bold btn-accent border border-white/20 shrink-0 shadow-sm"></div>
+              <div class="min-w-0">
+                <p class="text-xs app-muted" id="homeDateFormatted">Sabtu, 19 Desember 2026</p>
+                <h2 class="text-lg sm:text-xl font-bold leading-snug truncate mt-0.5" id="homeGreetingText">Assalamualaikum, Alifia</h2>
+                <p class="text-xs app-muted mt-0.5 line-clamp-1" id="homeGreetingSub">Semoga Allah lembutkan setiap langkah &amp; ikhtiarmu hari ini.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="openProfileModal()" class="px-3 py-2 rounded-xl text-xs font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5">
+              <span>✏️</span>
+              <span data-i18n="editProfilePhoto">Ubah Profil &amp; Foto</span>
+            </button>
+            <button type="button" onclick="switchTab('jurnal')" class="px-3 py-2 rounded-xl text-xs font-semibold btn-accent shadow-sm flex items-center gap-1.5">
+              <span>✍️</span>
+              <span data-i18n="writeTodayJournal">Tulis Jurnal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 30-Day Ikhtiar Cycle Tracker Card -->
+        <div class="lg:col-span-7 app-surface border rounded-3xl p-4 sm:p-5 shadow-card flex flex-col justify-between gap-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold badge-accent border">
+                <span>🌙</span>
+                <span data-i18n="cycleTitle">Siklus Ikhtiar 30 Hari</span>
+              </div>
+              <div class="flex items-baseline gap-2.5 mt-2">
+                <h3 class="text-2xl sm:text-3xl font-bold" id="cycleDayLabel">Hari ke-1 / 30</h3>
+                <span class="text-xs sm:text-sm font-medium app-muted" id="cycleRemainingLabel">(29 hari tersisa)</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="openCycleModal()" class="px-3 py-2 rounded-xl text-xs font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5">
+              <span>🗓️</span>
+              <span data-i18n="manageCycle">Atur / Siklus Baru</span>
+            </button>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-[11px] font-medium app-muted">
+              <span id="cycleStartDateText">Mulai: -</span>
+              <span id="cyclePercentText">3%</span>
+            </div>
+            <div class="w-full h-3 rounded-full app-subtle overflow-hidden border">
+              <div id="cycleProgressBar" class="h-full rounded-full btn-accent transition-all duration-500" style="width: 3%;"></div>
+            </div>
+          </div>
+
+          <!-- Sky Motivation Quote -->
+          <div class="app-subtle border rounded-2xl p-3 flex items-start gap-2.5">
+            <span class="text-base shrink-0 mt-0.5">✨</span>
+            <p class="text-xs sm:text-sm italic leading-relaxed" id="cycleQuoteText">"Jalur langit tidak pernah salah alamat; yang belum tampak hari ini sedang dirajut dengan penuh hikmah oleh Allah."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Affirmation of the Day + Mood Today -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <!-- Daily Affirmation Card -->
+        <div class="md:col-span-7 app-surface border rounded-3xl p-4 sm:p-5 shadow-card flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-bold uppercase tracking-wider badge-accent px-2.5 py-1 rounded-full border" data-i18n="todayAffirmation">Afirmasi Hari Ini</span>
+              <button type="button" id="homeAffFavBtn" onclick="toggleCurrentHomeAffirmationFav()" class="p-1.5 rounded-xl app-subtle border text-sm hover:scale-105 transition" title="Favorit">
+                🤍
+              </button>
+            </div>
+            <blockquote id="homeAffirmationText" class="text-base sm:text-lg font-medium leading-relaxed">
+              "Aku yakin Allah mendengar bisikan hatiku yang paling lirih sekalipun, dan menyiapkan yang terbaik pada waktu paling tepat."
+            </blockquote>
+            <p id="homeAffirmationCat" class="text-xs app-muted mt-2">Kategori: Pagi</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-dashed" style="border-color: var(--border-color);">
+            <button type="button" onclick="shuffleHomeAffirmation()" class="px-3 py-2 rounded-xl text-xs font-semibold btn-accent flex items-center gap-1.5">
+              <span>🔀</span>
+              <span data-i18n="shuffleAffirmation">Acak Afirmasi</span>
+            </button>
+            <button type="button" onclick="openAddAffirmationModal()" class="px-3 py-2 rounded-xl text-xs font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5">
+              <span>➕</span>
+              <span data-i18n="addAffirmation">Tambah Afirmasi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mood Today + Gratitude Verse Card -->
+        <div class="md:col-span-5 app-surface border rounded-3xl p-4 sm:p-5 shadow-card flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-bold uppercase tracking-wider badge-accent px-2.5 py-1 rounded-full border" data-i18n="todayMood">Mood Hari Ini</span>
+              <button type="button" onclick="openMoodManagerModal()" class="text-xs font-semibold underline app-muted hover:opacity-80" data-i18n="manageMoods">Kelola Mood</button>
+            </div>
+
+            <div id="homeMoodGrid" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="app-subtle border rounded-2xl p-3">
+            <p class="text-[11px] font-bold uppercase tracking-wide opacity-80 mb-1">QS. Ibrahim (14): 7</p>
+            <p class="text-xs leading-relaxed" id="ibrahimVerseText">
+              "Jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu..."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shalat & Amalan Section -->
+      <div class="app-surface border rounded-3xl p-4 sm:p-6 shadow-card space-y-5">
+        <!-- Top Header & Udzur Toggle -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold flex items-center gap-2">
+              <span>🕌</span>
+              <span data-i18n="shalatAndAmalan">Shalat &amp; Amalan</span>
+            </h3>
+            <p class="text-xs sm:text-sm app-muted mt-0.5" data-i18n="amalanSubtitle">Catat ikhtiar harian dengan penuh cinta dan kelembutan pada diri sendiri.</p>
+          </div>
+
+          <!-- Mode Haid / Udzur Switch -->
+          <label class="flex items-center justify-between lg:justify-start gap-3 px-3.5 py-2.5 rounded-2xl app-subtle border cursor-pointer select-none">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🌸</span>
+              <span class="text-xs sm:text-sm font-semibold" data-i18n="udzurMode">Mode Haid / Udzur</span>
+            </div>
+            <input type="checkbox" id="udzurModeToggle" onchange="toggleUdzurMode(this.checked)" class="w-4 h-4 rounded cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Udzur Syar'i Info Banner (shown when Udzur mode is ON or always accessible note) -->
+        <div id="udzurBanner" class="hidden rounded-2xl p-3.5 sm:p-4 border bg-amber-50/90 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800 text-amber-950 dark:text-amber-100">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg shrink-0">🌿</span>
+            <div class="text-xs sm:text-sm space-y-1">
+              <p class="font-bold" data-i18n="udzurBannerTitle">Mode Udzur Syar'i Aktif</p>
+              <p class="leading-relaxed opacity-90" data-i18n="udzurBannerDesc">
+                Shalat fardhu dan amalan bertanda <strong>Udzur</strong> dikecualikan dari hitungan hari ini agar progresmu tetap adil dan menenangkan. Fokuskan energimu pada dzikir, istighfar, doa, sedekah, dan istirahat yang cukup.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Date Navigation, Progress & Sedekah Counter Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center app-subtle border rounded-2xl p-3">
+          <!-- Date Switcher -->
+          <div class="flex items-center justify-between gap-1">
+            <button type="button" onclick="shiftAmalanDate(-1)" class="p-2 rounded-xl app-surface border font-bold text-xs hover:opacity-80" aria-label="Previous day">&lt;</button>
+            <div class="text-center px-2">
+              <div id="amalanDateLabel" class="text-xs sm:text-sm font-bold">Hari Ini</div>
+              <div id="amalanDateISO" class="text-[11px] app-muted">2026-12-19</div>
+            </div>
+            <button type="button" onclick="shiftAmalanDate(1)" class="p-2 rounded-xl app-surface border font-bold text-xs hover:opacity-80" aria-label="Next day">&gt;</button>
+          </div>
+
+          <!-- Daily Progress Bar -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <span data-i18n="dailyProgress">Progres Harian</span>
+              <span id="amalanProgressText">0% (0/0)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full app-surface overflow-hidden border">
+              <div id="amalanProgressBar" class="h-full rounded-full btn-accent transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Total Sedekah Counter -->
+          <div class="flex items-center justify-between md:justify-end gap-2 bg-opacity-60">
+            <div class="md:text-right">
+              <div class="text-[11px] app-muted font-medium" data-i18n="totalSedekah">Total Sedekah</div>
+              <div id="homeSedekahAmount" class="text-sm font-bold">Rp 0</div>
+            </div>
+            <button type="button" onclick="openSedekahModal()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold btn-accent">
+              + Rp
+            </button>
+          </div>
+        </div>
+
+        <!-- Action Buttons Row -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openAddAmalanModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent flex items-center gap-1.5">
+            <span>➕</span>
+            <span data-i18n="newAmalan">+ Amalan baru</span>
+          </button>
+          <button type="button" onclick="fillAllTodayAmalan()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5">
+            <span>✅</span>
+            <span data-i18n="fillTodayChecklist">Isi Ceklis Hari Ini</span>
+          </button>
+          <button type="button" onclick="resetTodayAmalan()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5">
+            <span>↺</span>
+            <span data-i18n="reset">Reset</span>
+          </button>
+          <button type="button" onclick="openAmalanHistoryModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5 ml-auto">
+            <span>📜</span>
+            <span data-i18n="history7Days">Riwayat</span>
+          </button>
+        </div>
+
+        <!-- Checklist Items Container -->
+        <div id="amalanChecklistContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: JURNAL ==================== -->
+    <section id="tab-jurnal" class="tab-panel hidden space-y-5 animate-fade-in">
+      <!-- Header & Concept Explanation -->
+      <div class="app-surface border rounded-3xl p-4 sm:p-6 shadow-card space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider badge-accent px-2.5 py-1 rounded-full border">Scripting &amp; Husnudzon Billah</span>
+          <h2 class="text-xl sm:text-2xl font-bold mt-2" data-i18n="journalHeading">Jurnal Jalur Langit</h2>
+          <p class="text-xs sm:text-sm app-muted leading-relaxed mt-1" data-i18n="journalConcept">
+            Menulis penuh syukur, melibatkan kelima pancaindra seolah nikmat itu sudah terasa nyata di hadapanmu, lalu menyerahkan hasilnya dengan husnudzon dan tawakal penuh kepada Allah Subhanahu wa Ta'ala.
+          </p>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="showJournalView('write')" id="btnViewWriteJournal" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent flex items-center gap-1.5">
+            <span>✍️</span>
+            <span data-i18n="writeJournal">Tulis Jurnal</span>
+          </button>
+          <button type="button" onclick="showJournalView('archive')" id="btnViewArchiveJournal" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5">
+            <span>🗂️</span>
+            <span id="journalArchiveBtnText">Arsip (0)</span>
+          </button>
+          <button type="button" onclick="scrollToAffirmationCollection()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5">
+            <span>🌟</span>
+            <span data-i18n="affirmations">Afirmasi</span>
+          </button>
+          <button type="button" onclick="toggleSkyGuidePanel()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5 ml-auto">
+            <span>📘</span>
+            <span data-i18n="skyGuideTitle">Panduan Jalur Langit</span>
+            <span id="skyGuideArrow">▾</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Panduan Jalur Langit (4R Method) -->
+        <div id="skyGuidePanel" class="hidden app-subtle border rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold flex items-center gap-1.5">
+              <span>✨</span>
+              <span data-i18n="guide4RHeading">Panduan Menulis Manifestasi &amp; Doa (Metode 4R)</span>
+            </h3>
+            <button type="button" onclick="insert4RTemplateToJournal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent">
+              + <span data-i18n="insert4RTemplate">Masukkan Template 4R ke Jurnal</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div class="app-surface border rounded-xl p-3">
+              <div class="font-bold mb-1">1. Ridha &amp; Syukur</div>
+              <p class="app-muted leading-relaxed">Awali dengan memuji Allah dan mensyukuri nikmat yang sudah ada agar hati lapang.</p>
+            </div>
+            <div class="app-surface border rounded-xl p-3">
+              <div class="font-bold mb-1">2. Rinci &amp; Indrawi</div>
+              <p class="app-muted leading-relaxed">Tuliskan hajat dengan jelas, hangat, dan hidup seolah sudah terwujud dalam ridha-Nya.</p>
+            </div>
+            <div class="app-surface border rounded-xl p-3">
+              <div class="font-bold mb-1">3. Rencana &amp; Ikhtiar</div>
+              <p class="app-muted leading-relaxed">Sertakan langkah nyata yang bisa kamu lakukan hari ini dengan penuh kesungguhan.</p>
+            </div>
+            <div class="app-surface border rounded-xl p-3">
+              <div class="font-bold mb-1">4. Redha &amp; Tawakal</div>
+              <p class="app-muted leading-relaxed">Pasrahkan waktu dan cara terbaik kepada Allah, karena Dia Maha Mengetahui.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Journal Form View -->
+      <div id="journalWriteSection" class="app-surface border rounded-3xl p-4 sm:p-6 shadow-card space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Journal Date -->
+          <div>
+            <label for="journalDateInput" class="block text-xs font-bold mb-1.5" data-i18n="journalDate">Tanggal Jurnal</label>
+            <input type="date" id="journalDateInput" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none focus:ring-2" />
+          </div>
+
+          <!-- Current Mood Selector -->
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="currentMood">Mood Saat Ini</label>
+            <div id="journalMoodChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Writing Prompts -->
+        <div>
+          <label class="block text-xs font-bold mb-1.5" data-i18n="writingPrompts">Pemantik Tulisan</label>
+          <div class="flex flex-wrap gap-1.5" id="journalPromptButtons">
+            <button type="button" onclick="applyJournalPrompt('4R')" class="px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border hover:opacity-85">Template 4R</button>
+            <button type="button" onclick="applyJournalPrompt('Bebas')" class="px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border hover:opacity-85">Bebas</button>
+            <button type="button" onclick="applyJournalPrompt('Curhat')" class="px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border hover:opacity-85">Curhat</button>
+            <button type="button" onclick="applyJournalPrompt('Evaluasi')" class="px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border hover:opacity-85">Evaluasi</button>
+            <button type="button" onclick="applyJournalPrompt('Rencana')" class="px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border hover:opacity-85">Rencana</button>
+          </div>
+        </div>
+
+        <!-- Title (Optional) -->
+        <div>
+          <label for="journalTitleInput" class="block text-xs font-bold mb-1.5" data-i18n="journalTitleLabel">Judul Catatan (Opsional)</label>
+          <input type="text" id="journalTitleInput" placeholder="Misal: Malam Penuh Harap & Syukur..." class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+        </div>
+
+        <!-- Main Manifestation Textarea -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="journalBodyTextarea" class="text-xs font-bold" data-i18n="manifestationNotes">Catatan Manifestasi &amp; Jurnal</label>
+            <span id="journalWordCharCount" class="text-[11px] app-muted font-medium">0 kata • 0 karakter</span>
+          </div>
+          <textarea id="journalBodyTextarea" rows="7" oninput="updateJournalCounters()" placeholder="Tuliskan doa, rasa syukur, gambaran nikmat, dan harapanmu kepada Allah..." class="w-full px-4 py-3 rounded-2xl app-subtle border text-sm leading-relaxed outline-none resize-y"></textarea>
+        </div>
+
+        <!-- 3 Things Grateful + 1 Surrendered to Allah -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="app-subtle border rounded-2xl p-3.5 space-y-2">
+            <label class="block text-xs font-bold" data-i18n="threeGratitudes">3 Hal yang Disyukuri Hari Ini</label>
+            <input type="text" id="gratitude1Input" placeholder="1. ..." class="w-full px-3 py-2 rounded-xl app-surface border text-xs sm:text-sm outline-none" />
+            <input type="text" id="gratitude2Input" placeholder="2. ..." class="w-full px-3 py-2 rounded-xl app-surface border text-xs sm:text-sm outline-none" />
+            <input type="text" id="gratitude3Input" placeholder="3. ..." class="w-full px-3 py-2 rounded-xl app-surface border text-xs sm:text-sm outline-none" />
+          </div>
+
+          <div class="app-subtle border rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+            <div>
+              <label for="surrenderedMatterInput" class="block text-xs font-bold mb-1.5" data-i18n="oneSurrendered">1 Perkara yang Dipasrahkan ke Allah</label>
+              <textarea id="surrenderedMatterInput" rows="4" placeholder="Ya Allah, aku pasrahkan perkara ... kepada-Mu dengan sebaik-baik tawakal." class="w-full px-3 py-2 rounded-xl app-surface border text-xs sm:text-sm leading-relaxed outline-none resize-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="clearJournalForm()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold app-subtle border hover:opacity-90">
+            <span data-i18n="clearForm">Bersihkan</span>
+          </button>
+          <button type="button" onclick="saveJournalEntry()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold btn-accent shadow-sm flex items-center gap-1.5">
+            <span>💾</span>
+            <span data-i18n="saveManifestationJournal">Simpan Jurnal Manifestasi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Journal Archive View -->
+      <div id="journalArchiveSection" class="hidden app-surface border rounded-3xl p-4 sm:p-6 shadow-card space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-lg font-bold" data-i18n="journalArchiveTitle">Arsip Jurnal Manifestasi</h3>
+          <button type="button" onclick="showJournalView('write')" class="px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent">
+            + <span data-i18n="writeJournal">Tulis Jurnal</span>
+          </button>
+        </div>
+        <div id="journalArchiveList" class="space-y-3"></div>
+      </div>
+
+      <!-- Koleksi Afirmasi Langit -->
+      <div id="affirmationCollectionSection" class="app-surface border rounded-3xl p-4 sm:p-6 shadow-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold flex items-center gap-2">
+              <span>🌟</span>
+              <span data-i18n="skyAffirmationCollection">Koleksi Afirmasi Langit</span>
+            </h3>
+            <p class="text-xs app-muted" data-i18n="skyAffirmationDesc">Baca berulang untuk menenangkan jiwa dan memperkuat husnudzon kepada Allah.</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openAffirmationFocusMode()" class="px-3 py-2 rounded-xl text-xs font-semibold app-subtle border hover:opacity-90 flex items-center gap-1.5">
+              <span>🎯</span>
+              <span data-i18n="focusMode">Mode Fokus</span>
+            </button>
+            <button type="button" onclick="openAddAffirmationModal()" class="px-3 py-2 rounded-xl text-xs font-semibold btn-accent flex items-center gap-1">
+              <span>+</span>
+              <span data-i18n="newShort">Baru</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-1.5" id="affirmationFilterBar">
+          <button type="button" onclick="setAffirmationFilter('Semua')" data-aff-filter="Semua" class="aff-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent">Semua</button>
+          <button type="button" onclick="setAffirmationFilter('Pagi')" data-aff-filter="Pagi" class="aff-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">Pagi</button>
+          <button type="button" onclick="setAffirmationFilter('Malam')" data-aff-filter="Malam" class="aff-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">Malam</button>
+          <button type="button" onclick="setAffirmationFilter('Fav')" data-aff-filter="Fav" class="aff-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">Fav</button>
+        </div>
+
+        <!-- Affirmation Cards List -->
+        <div id="affirmationCollectionList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HAJAT (GOALS & VISION BOARD) ==================== -->
+    <section id="tab-hajat" class="tab-panel hidden space-y-5 animate-fade-in">
+      <!-- Sub-navigation pills inside Hajat -->
+      <div class="flex items-center gap-2 app-surface border rounded-2xl p-1.5 w-fit">
+        <button type="button" onclick="setHajatSubTab('goals')" id="subTabGoalsBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent">
+          🎯 <span data-i18n="goalsAndHajat">Goals &amp; Hajat</span>
+        </button>
+        <button type="button" onclick="setHajatSubTab('vision')" id="subTabVisionBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border">
+          🌌 <span data-i18n="visionBoardR3">Vision Board Jalur Langit</span>
+        </button>
+      </div>
+
+      <!-- Sub-section A: Goals & Hajat -->
+      <div id="hajatGoalsPanel" class="app-surface border rounded-3xl p-4 sm:p-6 shadow-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-lg sm:text-xl font-bold" data-i18n="goalsAndHajat">Goals &amp; Hajat</h2>
+              <span id="goalsFulfilledCounter" class="px-2.5 py-0.5 rounded-full text-xs font-bold badge-accent border">0/0 Terkabul</span>
+            </div>
+            <p class="text-xs app-muted mt-0.5" data-i18n="goalsDesc">Susun daftar hajat terbaikmu, sertai doa khusus, dan tandai saat Allah mengabulkannya.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="sortFulfilledToBottom()" class="px-3 py-2 rounded-xl text-xs font-semibold app-subtle border hover:opacity-90 flex items-center gap-1">
+              <span>↓</span>
+              <span data-i18n="sortFulfilledDown">Terkabul ke Bawah</span>
+            </button>
+            <button type="button" onclick="openAddGoalModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold btn-accent flex items-center gap-1">
+              <span>+</span>
+              <span data-i18n="add">Tambah</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Draggable Goals List -->
+        <div id="goalsListContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Sub-section B: Vision Board Jalur Langit (Papan Visualisasi R3) -->
+      <div id="hajatVisionPanel" class="hidden space-y-5">
+        <div class="app-surface border rounded-3xl p-4 sm:p-6 shadow-card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider badge-accent px-2.5 py-1 rounded-full border">Papan Visualisasi R3</span>
+              <h2 class="text-lg sm:text-xl font-bold mt-1.5" data-i18n="visionBoardR3">Vision Board Jalur Langit</h2>
+              <p class="text-xs app-muted" data-i18n="visionBoardDesc">Visualisasikan impian penuh berkah dengan ketenangan hati dan ikhtiar terbaik.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openVisionFocusMode()" class="px-3 py-2 rounded-xl text-xs font-semibold app-subtle border hover:opacity-90 flex items-center gap-1.5">
+                <span>🎞️</span>
+                <span data-i18n="focusVisualization">Fokus Visualisasi</span>
+              </button>
+              <button type="button" onclick="openAddVisionModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold btn-accent flex items-center gap-1.5">
+                <span>+</span>
+                <span data-i18n="addDream">+ Tambah Impian</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Vision Cards Grid -->
+          <div id="visionBoardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Miracles Log & Total Sedekah Subuh -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Keajaiban Log -->
+          <div class="lg:col-span-7 app-surface border rounded-3xl p-4 sm:p-5 shadow-card space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                <span>✨</span>
+                <span data-i18n="miraclesLog">Catatan Keajaiban</span>
+              </h3>
+              <button type="button" onclick="openAddMiracleModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent">
+                + <span data-i18n="recordMiracle">Catat Keajaiban</span>
+              </button>
+            </div>
+            <p class="text-xs app-muted" data-i18n="miraclesDesc">Abadikan pertolongan kecil maupun besar dari Allah agar iman semakin kokoh.</p>
+            <div id="miraclesListContainer" class="space-y-2.5 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
+          </div>
+
+          <!-- Total Sedekah Subuh Card -->
+          <div class="lg:col-span-5 app-surface border rounded-3xl p-4 sm:p-5 shadow-card flex flex-col justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider badge-accent px-2.5 py-1 rounded-full border">Sedekah Subuh</span>
+              <h3 class="text-base sm:text-lg font-bold mt-2" data-i18n="totalSedekahSubuh">Total Sedekah Subuh</h3>
+              <p class="text-xs app-muted mt-1" data-i18n="sedekahSubuhDesc">Menyemai kebaikan di waktu fajar bersama doa para malaikat.</p>
+              <div class="mt-4 p-4 rounded-2xl app-subtle border">
+                <div class="text-xs app-muted font-medium" data-i18n="accumulatedFund">Terkumpul</div>
+                <div id="visionSedekahSubuhAmount" class="text-2xl font-bold mt-0.5">Rp 0</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openSedekahModal('subuh')" class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold btn-accent">
+                + <span data-i18n="addSedekahSubuh">Tambah Sedekah Subuh</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TASBIH & DOA ==================== -->
+    <section id="tab-tasbih" class="tab-panel hidden space-y-5 animate-fade-in">
+      <!-- Sub-tab Switcher -->
+      <div class="flex items-center gap-2 app-surface border rounded-2xl p-1.5 w-fit">
+        <button type="button" onclick="setTasbihSubTab('tasbih')" id="subTabTasbihBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent">
+          📿 <span data-i18n="tasbihAndDzikir">Tasbih &amp; Dzikir</span>
+        </button>
+        <button type="button" onclick="setTasbihSubTab('doa')" id="subTabDoaBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border">
+          🤲 <span data-i18n="doaCollection">Kumpulan Doa</span>
+        </button>
+      </div>
+
+      <!-- Sub-section A: Tasbih & Dzikir -->
+      <div id="tasbihCounterPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left Column: Dhikr Selector, Target & Stats -->
+        <div class="lg:col-span-5 app-surface border rounded-3xl p-4 sm:p-5 shadow-card space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-bold" data-i18n="chooseDhikr">Pilihan Dzikir</h2>
+            <button type="button" onclick="openDhikrModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent">
+              + <span data-i18n="newDhikr">Dzikir Baru</span>
+            </button>
+          </div>
+
+          <!-- Dhikr Dropdown + Edit/Delete -->
+          <div class="space-y-2">
+            <select id="dhikrSelector" onchange="selectDhikr(this.value)" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm font-semibold outline-none"></select>
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span id="dhikrTranslationText" class="app-muted italic">Maha Suci Allah dan segala puji bagi-Nya</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openDhikrModal(true)" class="px-2.5 py-1 rounded-lg app-subtle border font-semibold hover:opacity-80" data-i18n="edit">Edit</button>
+                <button type="button" onclick="deleteCurrentDhikr()" class="px-2.5 py-1 rounded-lg app-subtle border font-semibold text-rose-600 dark:text-rose-400 hover:opacity-80" data-i18n="delete">Hapus</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Target Presets & Custom Set -->
+          <div class="space-y-2 pt-2 border-t" style="border-color: var(--border-color);">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold" data-i18n="targetCount">Target Hitungan</span>
+              <span class="text-xs font-bold badge-accent px-2 py-0.5 rounded-full border" id="currentTargetBadge">33</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setDhikrTarget(7)" class="px-3 py-1.5 rounded-xl text-xs font-bold app-subtle border hover:opacity-85">7</button>
+              <button type="button" onclick="setDhikrTarget(33)" class="px-3 py-1.5 rounded-xl text-xs font-bold app-subtle border hover:opacity-85">33</button>
+              <button type="button" onclick="setDhikrTarget(100)" class="px-3 py-1.5 rounded-xl text-xs font-bold app-subtle border hover:opacity-85">100</button>
+              <button type="button" onclick="setDhikrTarget(300)" class="px-3 py-1.5 rounded-xl text-xs font-bold app-subtle border hover:opacity-85">300</button>
+              <button type="button" onclick="setDhikrTarget(null)" class="px-3 py-1.5 rounded-xl text-xs font-bold app-subtle border hover:opacity-85">∞</button>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <input type="number" id="customTargetInput" min="1" max="100000" placeholder="Custom target..." class="flex-1 px-3 py-1.5 rounded-xl app-subtle border text-xs outline-none" />
+              <button type="button" onclick="applyCustomTarget()" class="px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent" data-i18n="setTarget">Set</button>
+            </div>
+          </div>
+
+          <!-- Stats: Hari Ini, Keseluruhan, Reset Sesi Ini -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t" style="border-color: var(--border-color);">
+            <div class="p-3 rounded-2xl app-subtle border">
+              <div class="text-[11px] app-muted" data-i18n="today">Hari Ini</div>
+              <div id="tasbihTodayStat" class="text-lg font-bold mt-0.5">0</div>
+            </div>
+            <div class="p-3 rounded-2xl app-subtle border">
+              <div class="text-[11px] app-muted" data-i18n="overall">Keseluruhan</div>
+              <div id="tasbihTotalStat" class="text-lg font-bold mt-0.5">0</div>
+            </div>
+          </div>
+
+          <button type="button" onclick="resetCurrentSessionCount()" class="w-full py-2.5 rounded-xl text-xs font-semibold app-subtle border hover:opacity-90 transition">
+            ↺ <span data-i18n="resetThisSession">Reset Sesi Ini</span>
+          </button>
+        </div>
+
+        <!-- Right Column: Big Interactive Tasbih Tap Area -->
+        <div class="lg:col-span-7 app-surface border rounded-3xl p-5 sm:p-8 shadow-card flex flex-col items-center justify-between gap-6 text-center">
+          <div class="w-full flex items-center justify-between gap-2">
+            <span class="text-xs font-bold badge-accent px-3 py-1 rounded-full border" id="tasbihSessionPill">Sesi Aktif</span>
+            <button type="button" onclick="toggleTasbihSound()" id="tasbihSoundBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border flex items-center gap-1.5">
+              <span id="tasbihSoundIcon">🔊</span>
+              <span id="tasbihSoundLabel">Bunyi</span>
+            </button>
+          </div>
+
+          <!-- Arabic / Dhikr Display -->
+          <div class="space-y-1.5 max-w-md">
+            <p id="tasbihArabicDisplay" class="text-2xl sm:text-3xl font-bold leading-relaxed" dir="rtl">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+            <p id="tasbihLatinDisplay" class="text-sm sm:text-base font-semibold">Subhanallah wa bihamdihi</p>
+          </div>
+
+          <!-- Big Tap Button (+1 Hitungan) -->
+          <button type="button" onclick="incrementTasbih()" id="tasbihTapBtn" class="w-48 h-48 sm:w-56 sm:h-56 rounded-full btn-accent shadow-lg flex flex-col items-center justify-center gap-1.5 active:scale-95 transition-transform select-none cursor-pointer border-4 border-white/25">
+            <span class="text-xs uppercase tracking-widest opacity-90 font-semibold" data-i18n="tapCount">+1 Hitungan</span>
+            <span id="tasbihCurrentCountText" class="text-5xl sm:text-6xl font-bold tabular-nums">0</span>
+            <span id="tasbihTargetSubText" class="text-xs font-semibold opacity-90">/ 33</span>
+          </button>
+
+          <!-- Target Reached Inline Notice Banner -->
+          <div id="tasbihTargetBanner" class="hidden w-full max-w-md p-3.5 rounded-2xl border bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 text-emerald-950 dark:text-emerald-100">
+            <p class="text-xs sm:text-sm font-bold mb-2" data-i18n="targetReachedMsg">MasyaAllah, target hitungan dzikir telah tercapai!</p>
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" onclick="continueTasbihCount()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700" data-i18n="continueCount">Lanjut Hitung</button>
+              <button type="button" onclick="resetCurrentSessionCount()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold app-surface border" data-i18n="resetToZero">Reset ke 0</button>
+            </div>
+          </div>
+
+          <p class="text-xs app-muted" data-i18n="tasbihHint">Ketuk lingkaran besar atau tekan tombol Spasi / Enter di keyboard.</p>
+        </div>
+      </div>
+
+      <!-- Sub-section B: Kumpulan Doa -->
+      <div id="tasbihDoaPanel" class="hidden app-surface border rounded-3xl p-4 sm:p-6 shadow-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold" data-i18n="curatedDoaHeading">Kumpulan Doa &amp; Munajat Pilihan</h2>
+            <p class="text-xs app-muted" data-i18n="curatedDoaDesc">Panajatkan doa penuh harap dengan khusyuk dan baca dalam Mode Fokus Doa.</p>
+          </div>
+          <button type="button" onclick="openAddDoaModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent flex items-center gap-1">
+            <span>+</span>
+            <span data-i18n="addDoa">Tambah Doa</span>
+          </button>
+        </div>
+
+        <!-- Doa Category Filter -->
+        <div class="flex flex-wrap gap-1.5" id="doaCategoryFilterBar">
+          <button type="button" onclick="setDoaFilter('Semua')" data-doa-cat="Semua" class="doa-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent">Semua</button>
+          <button type="button" onclick="setDoaFilter('Rezeki & Kelapangan')" data-doa-cat="Rezeki & Kelapangan" class="doa-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">Rezeki &amp; Kelapangan</button>
+          <button type="button" onclick="setDoaFilter('Ketenangan & Solusi')" data-doa-cat="Ketenangan & Solusi" class="doa-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">Ketenangan &amp; Solusi</button>
+          <button type="button" onclick="setDoaFilter('Hajat & Kemudahan')" data-doa-cat="Hajat & Kemudahan" class="doa-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">Hajat &amp; Kemudahan</button>
+          <button type="button" onclick="setDoaFilter('Keteguhan Iman')" data-doa-cat="Keteguhan Iman" class="doa-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">Keteguhan Iman</button>
+        </div>
+
+        <!-- Doa Cards List -->
+        <div id="doaListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PENGATURAN ==================== -->
+    <section id="tab-pengaturan" class="tab-panel hidden space-y-5 animate-fade-in">
+      <div class="app-surface border rounded-3xl p-4 sm:p-6 shadow-card space-y-5">
+        <div>
+          <h2 class="text-xl font-bold" data-i18n="settingsHeading">Pengaturan Aplikasi</h2>
+          <p class="text-xs sm:text-sm app-muted" data-i18n="settingsSub">Sesuaikan profil, siklus ikhtiar, bahasa, tampilan tema, serta kelola data lokalmu.</p>
+        </div>
+
+        <!-- Quick Settings Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Language & Theme -->
+          <div class="app-subtle border rounded-2xl p-4 space-y-4">
+            <div>
+              <h3 class="text-sm font-bold mb-2" data-i18n="languageLabel">Bahasa / Language</h3>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setLanguage('id')" id="settingsLangId" class="py-2 px-3 rounded-xl text-xs font-bold btn-accent">🇮🇩 Bahasa Indonesia</button>
+                <button type="button" onclick="setLanguage('en')" id="settingsLangEn" class="py-2 px-3 rounded-xl text-xs font-bold app-surface border">🇬🇧 English</button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold mb-2" data-i18n="colorThemeLabel">Tema Warna</h3>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setTheme('sky')" data-theme-choice="sky" class="theme-choice-btn py-2.5 px-3 rounded-xl text-xs font-bold app-surface border flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded-full bg-sky-500 shrink-0"></span>
+                  <span>Sky Blue</span>
+                </button>
+                <button type="button" onclick="setTheme('pink')" data-theme-choice="pink" class="theme-choice-btn py-2.5 px-3 rounded-xl text-xs font-bold app-surface border flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded-full bg-pink-500 shrink-0"></span>
+                  <span>Dusty Pink</span>
+                </button>
+                <button type="button" onclick="setTheme('emerald')" data-theme-choice="emerald" class="theme-choice-btn py-2.5 px-3 rounded-xl text-xs font-bold app-surface border flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span>Emerald</span>
+                </button>
+                <button type="button" onclick="setTheme('midnight')" data-theme-choice="midnight" class="theme-choice-btn py-2.5 px-3 rounded-xl text-xs font-bold app-surface border flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded-full bg-indigo-400 shrink-0"></span>
+                  <span>Midnight Dark</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile & 30-Day Cycle Shortcuts -->
+          <div class="app-subtle border rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold" data-i18n="profileAndCycle">Profil &amp; Siklus Ikhtiar</h3>
+              <p class="text-xs app-muted leading-relaxed" data-i18n="profileAndCycleDesc">
+                Atur nama panggilan, foto/avatar beserta zoom dan posisi X/Y, serta tanggal mulai siklus 30 hari.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openProfileModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold btn-accent flex items-center gap-1.5">
+                <span>👤</span>
+                <span data-i18n="editProfilePhoto">Ubah Profil &amp; Foto</span>
+              </button>
+              <button type="button" onclick="openCycleModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold app-surface border flex items-center gap-1.5">
+                <span>🗓️</span>
+                <span data-i18n="manageCycle">Atur / Siklus Baru</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Install App Guide (Android & iPhone/iPad) -->
+        <div class="app-subtle border rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleInstallGuide()" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left font-bold text-sm hover:opacity-90">
+            <span class="flex items-center gap-2">
+              <span>📲</span>
+              <span data-i18n="installGuideHeading">Pasang Aplikasi di HP (Install App / APK)</span>
+            </span>
+            <span id="installGuideArrow">▾</span>
+          </button>
+
+          <div id="installGuideContent" class="hidden px-4 pb-4 pt-1 border-t space-y-4 text-xs sm:text-sm" style="border-color: var(--border-color);">
+            <p class="app-muted leading-relaxed" data-i18n="installIntro">
+              Anys Journal berjalan langsung di browser secara offline menggunakan penyimpanan lokal (localStorage) tanpa perlu instalasi APK eksternal yang berisiko. Kamu bisa menyematkannya ke Layar Utama agar terasa seperti aplikasi native:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Android Guide -->
+              <div class="app-surface border rounded-2xl p-3.5 space-y-2">
+                <div class="font-bold flex items-center gap-1.5">
+                  <span>🤖</span>
+                  <span>Android (Google Chrome)</span>
+                </div>
+                <ol class="list-decimal list-inside space-y-1 text-xs app-muted leading-relaxed">
+                  <li>Buka halaman ini menggunakan <strong>Google Chrome</strong>.</li>
+                  <li>Ketuk ikon titik tiga (<strong>⋮</strong>) di pojok kanan atas.</li>
+                  <li>Pilih <strong>"Tambahkan ke Layar Utama"</strong> atau <strong>"Instal aplikasi"</strong>.</li>
+                  <li>Konfirmasi dengan mengetuk <strong>Tambah / Instal</strong>. Ikon Anys Journal akan muncul di layar HP.</li>
+                </ol>
+              </div>
+
+              <!-- iPhone / iPad Guide -->
+              <div class="app-surface border rounded-2xl p-3.5 space-y-2">
+                <div class="font-bold flex items-center gap-1.5">
+                  <span>🍎</span>
+                  <span>iPhone / iPad (Safari)</span>
+                </div>
+                <ol class="list-decimal list-inside space-y-1 text-xs app-muted leading-relaxed">
+                  <li>Buka halaman ini menggunakan browser <strong>Safari</strong>.</li>
+                  <li>Ketuk tombol <strong>Bagikan / Share</strong> (ikon kotak dengan panah ke atas).</li>
+                  <li>Gulir ke bawah lalu pilih <strong>"Tambah ke Layar Utama" (Add to Home Screen)</strong>.</li>
+                  <li>Ketuk <strong>Tambah</strong> di pojok kanan atas. Aplikasi siap dibuka kapan saja.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Management Section -->
+        <div class="app-subtle border rounded-2xl p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-bold" data-i18n="dataManagement">Manajemen Data</h3>
+            <p class="text-xs app-muted" data-i18n="dataManagementDesc">Seluruh data tersimpan otomatis di perangkat ini. Kamu bisa mengisi contoh data, mencadangkan ke file JSON, memulihkan, atau mereset.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="loadSampleDemoData()" class="px-3.5 py-2 rounded-xl text-xs font-semibold btn-accent flex items-center gap-1.5">
+              <span>✨</span>
+              <span data-i18n="fillSampleData">Isi Data Contoh (Demo)</span>
+            </button>
+
+            <button type="button" onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl text-xs font-semibold app-surface border flex items-center gap-1.5">
+              <span>⬇️</span>
+              <span data-i18n="backupData">Cadangkan Data</span>
+            </button>
+
+            <label class="px-3.5 py-2 rounded-xl text-xs font-semibold app-surface border flex items-center gap-1.5 cursor-pointer hover:opacity-90">
+              <span>⬆️</span>
+              <span data-i18n="restoreData">Pulihkan Data</span>
+              <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+            </label>
+
+            <button type="button" onclick="openResetDataModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold app-surface border text-rose-600 dark:text-rose-400 flex items-center gap-1.5 ml-auto">
+              <span>🗑️</span>
+              <span data-i18n="resetData">Reset Data</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Credit -->
+      <footer class="text-center py-2 text-xs app-muted">
+        © 2026 Anys Journal • by canvity.id Journey
+      </footer>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation Bar (5 Main Tabs) -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 app-surface border-t backdrop-blur-md bg-opacity-95" aria-label="Primary navigation">
+    <div class="max-w-2xl mx-auto px-2 py-1.5 grid grid-cols-5 gap-1">
+      <button type="button" onclick="switchTab('beranda')" data-nav="beranda" class="bottom-nav-btn nav-active flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-all">
+        <span class="text-lg leading-none">🏠</span>
+        <span class="text-[11px] font-semibold mt-1 truncate" data-i18n="navBeranda">Beranda</span>
+      </button>
+
+      <button type="button" onclick="switchTab('jurnal')" data-nav="jurnal" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl app-muted transition-all">
+        <span class="text-lg leading-none">📖</span>
+        <span class="text-[11px] font-semibold mt-1 truncate" data-i18n="navJurnal">Jurnal</span>
+      </button>
+
+      <button type="button" onclick="switchTab('hajat')" data-nav="hajat" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl app-muted transition-all">
+        <span class="text-lg leading-none">🌙</span>
+        <span class="text-[11px] font-semibold mt-1 truncate" data-i18n="navHajat">Hajat</span>
+      </button>
+
+      <button type="button" onclick="switchTab('tasbih')" data-nav="tasbih" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl app-muted transition-all">
+        <span class="text-lg leading-none">📿</span>
+        <span class="text-[11px] font-semibold mt-1 truncate" data-i18n="navTasbih">Tasbih</span>
+      </button>
+
+      <button type="button" onclick="switchTab('pengaturan')" data-nav="pengaturan" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl app-muted transition-all">
+        <span class="text-lg leading-none">⚙️</span>
+        <span class="text-[11px] font-semibold mt-1 truncate" data-i18n="navPengaturan">Pengaturan</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== REUSABLE MODAL SHELL ==================== -->
+  <div id="appModalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div id="appModalCard" class="app-surface border rounded-3xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl animate-fade-in my-auto">
+      <div class="px-5 py-4 border-b flex items-center justify-between gap-3 shrink-0" style="border-color: var(--border-color);">
+        <h3 id="appModalTitle" class="text-base sm:text-lg font-bold">Modal</h3>
+        <button type="button" onclick="closeAppModal()" class="w-8 h-8 rounded-xl app-subtle border flex items-center justify-center text-sm font-bold hover:opacity-80" aria-label="Close modal">✕</button>
+      </div>
+      <div id="appModalBody" class="p-5 overflow-y-auto custom-scroll space-y-4 text-sm"></div>
+      <div id="appModalFooter" class="px-5 py-3.5 border-t flex items-center justify-end gap-2 shrink-0" style="border-color: var(--border-color);"></div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "anys_journal_jalur_langit_v1";
+
+      // ==================== TRANSLATIONS (ID / EN) ====================
+      const I18N = {
+        id: {
+          appTitle: "Anys Journal",
+          subtitle: "Journal Jalur Langit",
+          editProfilePhoto: "Ubah Profil & Foto",
+          writeTodayJournal: "Tulis Jurnal",
+          cycleTitle: "Siklus Ikhtiar 30 Hari",
+          manageCycle: "Atur / Siklus Baru",
+          todayAffirmation: "Afirmasi Hari Ini",
+          shuffleAffirmation: "Acak Afirmasi",
+          addAffirmation: "Tambah Afirmasi",
+          todayMood: "Mood Hari Ini",
+          manageMoods: "Kelola Mood",
+          shalatAndAmalan: "Shalat & Amalan",
+          amalanSubtitle: "Catat ikhtiar harian dengan penuh cinta dan kelembutan pada diri sendiri.",
+          udzurMode: "Mode Haid / Udzur",
+          udzurBannerTitle: "Mode Udzur Syar'i Aktif",
+          udzurBannerDesc: "Shalat fardhu dan amalan bertanda Udzur dikecualikan dari hitungan hari ini agar progresmu tetap adil dan menenangkan. Fokuskan energimu pada dzikir, istighfar, doa, sedekah, dan istirahat yang cukup.",
+          dailyProgress: "Progres Harian",
+          totalSedekah: "Total Sedekah",
+          newAmalan: "+ Amalan baru",
+          fillTodayChecklist: "Isi Ceklis Hari Ini",
+          reset: "Reset",
+          history7Days: "Riwayat",
+          journalHeading: "Jurnal Jalur Langit",
+          journalConcept: "Menulis penuh syukur, melibatkan kelima pancaindra seolah nikmat itu sudah terasa nyata di hadapanmu, lalu menyerahkan hasilnya dengan husnudzon dan tawakal penuh kepada Allah Subhanahu wa Ta'ala.",
+          writeJournal: "Tulis Jurnal",
+          affirmations: "Afirmasi",
+          skyGuideTitle: "Panduan Jalur Langit",
+          guide4RHeading: "Panduan Menulis Manifestasi & Doa (Metode 4R)",
+          insert4RTemplate: "Masukkan Template 4R ke Jurnal",
+          journalDate: "Tanggal Jurnal",
+          currentMood: "Mood Saat Ini",
+          writingPrompts: "Pemantik Tulisan",
+          journalTitleLabel: "Judul Catatan (Opsional)",
+          manifestationNotes: "Catatan Manifestasi & Jurnal",
+          threeGratitudes: "3 Hal yang Disyukuri Hari Ini",
+          oneSurrendered: "1 Perkara yang Dipasrahkan ke Allah",
+          clearForm: "Bersihkan",
+          saveManifestationJournal: "Simpan Jurnal Manifestasi",
+          journalArchiveTitle: "Arsip Jurnal Manifestasi",
+          skyAffirmationCollection: "Koleksi Afirmasi Langit",
+          skyAffirmationDesc: "Baca berulang untuk menenangkan jiwa dan memperkuat husnudzon kepada Allah.",
+          focusMode: "Mode Fokus",
+          newShort: "Baru",
+          goalsAndHajat: "Goals & Hajat",
+          visionBoardR3: "Vision Board Jalur Langit",
+          goalsDesc: "Susun daftar hajat terbaikmu, sertai doa khusus, dan tandai saat Allah mengabulkannya.",
+          sortFulfilledDown: "Terkabul ke Bawah",
+          add: "Tambah",
+          visionBoardDesc: "Visualisasikan impian penuh berkah dengan ketenangan hati dan ikhtiar terbaik.",
+          focusVisualization: "Fokus Visualisasi",
+          addDream: "+ Tambah Impian",
+          miraclesLog: "Catatan Keajaiban",
+          recordMiracle: "Catat Keajaiban",
+          miraclesDesc: "Abadikan pertolongan kecil maupun besar dari Allah agar iman semakin kokoh.",
+          totalSedekahSubuh: "Total Sedekah Subuh",
+          sedekahSubuhDesc: "Menyemai kebaikan di waktu fajar bersama doa para malaikat.",
+          accumulatedFund: "Terkumpul",
+          addSedekahSubuh: "Tambah Sedekah Subuh",
+          tasbihAndDzikir: "Tasbih & Dzikir",
+          doaCollection: "Kumpulan Doa",
+          chooseDhikr: "Pilihan Dzikir",
+          newDhikr: "Dzikir Baru",
+          edit: "Edit",
+          delete: "Hapus",
+          targetCount: "Target Hitungan",
+          setTarget: "Set",
+          today: "Hari Ini",
+          overall: "Keseluruhan",
+          resetThisSession: "Reset Sesi Ini",
+          tapCount: "+1 Hitungan",
+          targetReachedMsg: "MasyaAllah, target hitungan dzikir telah tercapai!",
+          continueCount: "Lanjut Hitung",
+          resetToZero: "Reset ke 0",
+          tasbihHint: "Ketuk lingkaran besar atau tekan tombol Spasi / Enter di keyboard.",
+          curatedDoaHeading: "Kumpulan Doa & Munajat Pilihan",
+          curatedDoaDesc: "Panajatkan doa penuh harap dengan khusyuk dan baca dalam Mode Fokus Doa.",
+          addDoa: "Tambah Doa",
+          settingsHeading: "Pengaturan Aplikasi",
+          settingsSub: "Sesuaikan profil, siklus ikhtiar, bahasa, tampilan tema, serta kelola data lokalmu.",
+          languageLabel: "Bahasa / Language",
+          colorThemeLabel: "Tema Warna",
+          profileAndCycle: "Profil & Siklus Ikhtiar",
+          profileAndCycleDesc: "Atur nama panggilan, foto/avatar beserta zoom dan posisi X/Y, serta tanggal mulai siklus 30 hari.",
+          installGuideHeading: "Pasang Aplikasi di HP (Install App / APK)",
+          installIntro: "Anys Journal berjalan langsung di browser secara offline menggunakan penyimpanan lokal (localStorage) tanpa perlu instalasi APK eksternal yang berisiko. Kamu bisa menyematkannya ke Layar Utama agar terasa seperti aplikasi native:",
+          dataManagement: "Manajemen Data",
+          dataManagementDesc: "Seluruh data tersimpan otomatis di perangkat ini. Kamu bisa mengisi contoh data, mencadangkan ke file JSON, memulihkan, atau mereset.",
+          fillSampleData: "Isi Data Contoh (Demo)",
+          backupData: "Cadangkan Data",
+          restoreData: "Pulihkan Data",
+          resetData: "Reset Data",
+          navBeranda: "Beranda",
+          navJurnal: "Jurnal",
+          navHajat: "Hajat",
+          navTasbih: "Tasbih",
+          navPengaturan: "Pengaturan",
+          greetingPrefix: "Assalamualaikum,",
+          greetingSub: "Semoga Allah lembutkan setiap langkah & ikhtiarmu hari ini.",
+          dayOf30: "Hari ke-{day} / 30",
+          daysLeft: "({left} hari tersisa)",
+          fulfilledCounter: "{done}/{total} Terkabul",
+          archiveCount: "Arsip ({count})",
+          soundOn: "Bunyi",
+          soundOff: "Diam"
+        },
+        en: {
+          appTitle: "Anys Journal",
+          subtitle: "Journal Jalur Langit",
+          editProfilePhoto: "Edit Profile & Photo",
+          writeTodayJournal: "Write Journal",
+          cycleTitle: "30-Day Ikhtiar Cycle",
+          manageCycle: "Set / New Cycle",
+          todayAffirmation: "Today's Affirmation",
+          shuffleAffirmation: "Shuffle Affirmation",
+          addAffirmation: "Add Affirmation",
+          todayMood: "Today's Mood",
+          manageMoods: "Manage Moods",
+          shalatAndAmalan: "Salah & Daily Deeds",
+          amalanSubtitle: "Track your daily ikhtiar with warmth, gratitude, and gentleness toward yourself.",
+          udzurMode: "Menstruation / Udzur Mode",
+          udzurBannerTitle: "Syar'i Udzur Mode Active",
+          udzurBannerDesc: "Obligatory prayers and items marked Udzur are excluded from today's count so your progress remains gentle and fair. Focus on dhikr, istighfar, dua, charity, and rest.",
+          dailyProgress: "Daily Progress",
+          totalSedekah: "Total Sedekah",
+          newAmalan: "+ New Amalan",
+          fillTodayChecklist: "Check All Today",
+          reset: "Reset",
+          history7Days: "History",
+          journalHeading: "Jalur Langit Journal",
+          journalConcept: "Write with heartfelt gratitude, engage all five senses as if blessings are already felt, and entrust outcomes with husnudzon and tawakal to Allah Subhanahu wa Ta'ala.",
+          writeJournal: "Write Journal",
+          affirmations: "Affirmations",
+          skyGuideTitle: "Jalur Langit Guide",
+          guide4RHeading: "Manifestation & Dua Writing Guide (4R Method)",
+          insert4RTemplate: "Insert 4R Template into Journal",
+          journalDate: "Journal Date",
+          currentMood: "Current Mood",
+          writingPrompts: "Writing Prompts",
+          journalTitleLabel: "Note Title (Optional)",
+          manifestationNotes: "Manifestation & Journal Notes",
+          threeGratitudes: "3 Things Grateful For Today",
+          oneSurrendered: "1 Matter Surrendered to Allah",
+          clearForm: "Clear",
+          saveManifestationJournal: "Save Manifestation Journal",
+          journalArchiveTitle: "Manifestation Journal Archive",
+          skyAffirmationCollection: "Sky Affirmation Collection",
+          skyAffirmationDesc: "Read repeatedly to calm your heart and strengthen good thoughts (husnudzon) toward Allah.",
+          focusMode: "Focus Mode",
+          newShort: "New",
+          goalsAndHajat: "Goals & Hajat",
+          visionBoardR3: "Jalur Langit Vision Board",
+          goalsDesc: "Organize your heartfelt wishes, attach specific duas, and check them off when Allah answers.",
+          sortFulfilledDown: "Fulfilled to Bottom",
+          add: "Add",
+          visionBoardDesc: "Visualize blessed dreams with a peaceful heart and sincere effort.",
+          focusVisualization: "Focus Visualization",
+          addDream: "+ Add Dream",
+          miraclesLog: "Miracles & Blessings Log",
+          recordMiracle: "Log Miracle",
+          miraclesDesc: "Record small and big help from Allah to keep faith steady and bright.",
+          totalSedekahSubuh: "Total Dawn Sedekah (Subuh)",
+          sedekahSubuhDesc: "Sowing goodness at dawn alongside angels' prayers.",
+          accumulatedFund: "Accumulated",
+          addSedekahSubuh: "Add Sedekah Subuh",
+          tasbihAndDzikir: "Tasbih & Dhikr",
+          doaCollection: "Supplications (Doa)",
+          chooseDhikr: "Select Dhikr",
+          newDhikr: "New Dhikr",
+          edit: "Edit",
+          delete: "Delete",
+          targetCount: "Target Count",
+          setTarget: "Set",
+          today: "Today",
+          overall: "Overall",
+          resetThisSession: "Reset This Session",
+          tapCount: "+1 Count",
+          targetReachedMsg: "MasyaAllah, your dhikr target count is complete!",
+          continueCount: "Continue Counting",
+          resetToZero: "Reset to 0",
+          tasbihHint: "Tap the large circle or press Space / Enter on your keyboard.",
+          curatedDoaHeading: "Curated Doa & Munajat",
+          curatedDoaDesc: "Supplicate earnestly with khusyuk and read in Dua Focus Mode.",
+          addDoa: "Add Doa",
+          settingsHeading: "Application Settings",
+          settingsSub: "Customize profile, 30-day cycle, language, visual theme, and local data.",
+          languageLabel: "Bahasa / Language",
+          colorThemeLabel: "Color Theme",
+          profileAndCycle: "Profile & Ikhtiar Cycle",
+          profileAndCycleDesc: "Edit display name, photo/avatar with zoom and X/Y offset, and 30-day cycle start date.",
+          installGuideHeading: "Install App on Phone (Install App / APK)",
+          installIntro: "Anys Journal runs offline in your browser via localStorage without needing risky third-party APK files. Pin it to your Home Screen for an app-like experience:",
+          dataManagement: "Data Management",
+          dataManagementDesc: "All data is saved automatically on this device. You can load sample data, export JSON backup, import backup, or reset.",
+          fillSampleData: "Fill Sample Data (Demo)",
+          backupData: "Backup Data",
+          restoreData: "Restore Data",
+          resetData: "Reset Data",
+          navBeranda: "Home",
+          navJurnal: "Journal",
+          navHajat: "Hajat",
+          navTasbih: "Tasbih",
+          navPengaturan: "Settings",
+          greetingPrefix: "Assalamualaikum,",
+          greetingSub: "May Allah soften every step & effort you take today.",
+          dayOf30: "Day {day} / 30",
+          daysLeft: "({left} days left)",
+          fulfilledCounter: "{done}/{total} Fulfilled",
+          archiveCount: "Archive ({count})",
+          soundOn: "Sound",
+          soundOff: "Silent"
+        }
+      };
+
+      // ==================== DEFAULT STARTER DATA ====================
+      const SKY_QUOTES = [
+        "Jalur langit tidak pernah salah alamat; yang belum tampak hari ini sedang dirajut dengan penuh hikmah oleh Allah.",
+        "Mintalah kepada Allah seolah Dia Maha Mendengar tiap getar hatimu—karena memang demikianlah Rabb-mu.",
+        "Bunga tidak mekar tergesa-gesa; ia tumbuh pelan hingga tiba musim mekarnya dengan indah.",
+        "Satu sujud yang lirih di sepertiga malam bisa membuka pintu langit yang tak terduga."
+      ];
+
+      const PRESET_AVATARS = ["🌸", "🌙", "✨", "🌿", "🕊️", "📖"];
+
+      const VISION_CATEGORIES = [
+        "Ibadah & Spiritual",
+        "Rezeki & Finansial",
+        "Keluarga & Rumah",
+        "Karier & Bisnis",
+        "Kesehatan & Diri"
+      ];
+
+      const VISION_VISUAL_PRESETS = {
+        "Ibadah & Spiritual": {
+          gradient: "from-emerald-500 to-teal-700",
+          emoji: "🕌",
+          caption: "Hati Tenang & Khusyuk"
+        },
+        "Rezeki & Finansial": {
+          gradient: "from-sky-500 to-indigo-700",
+          emoji: "💎",
+          caption: "Rezeki Halal & Berkah"
+        },
+        "Keluarga & Rumah": {
+          gradient: "from-rose-400 to-pink-700",
+          emoji: "🏡",
+          caption: "Rumah Penuh Sakinah"
+        },
+        "Karier & Bisnis": {
+          gradient: "from-amber-500 to-orange-700",
+          emoji: "🌱",
+          caption: "Karya Bermanfaat & Tumbuh"
+        },
+        "Kesehatan & Diri": {
+          gradient: "from-cyan-500 to-blue-700",
+          emoji: "🌿",
+          caption: "Bugar, Ceria & Seimbang"
+        }
+      };
+
+      function getTodayISO(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function formatDisplayDate(isoStr, lang = "id") {
+        if (!isoStr) return "-";
+        const parts = isoStr.split("-");
+        if (parts.length !== 3) return isoStr;
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return dt.toLocaleDateString(lang === "en" ? "en-US" : "id-ID", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      }
+
+      function formatShortDate(isoStr, lang = "id") {
+        const parts = isoStr.split("-");
+        if (parts.length !== 3) return isoStr;
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return dt.toLocaleDateString(lang === "en" ? "en-US" : "id-ID", {
+          day: "numeric",
+          month: "short"
+        });
+      }
+
+      function formatRupiah(amount) {
+        const num = Number(amount) || 0;
+        return "Rp " + num.toLocaleString("id-ID");
+      }
+
+      function createDefaultState() {
+        const today = getTodayISO(0);
+        return {
+          language: "id",
+          theme: "sky",
+          activeTab: "beranda",
+          profile: {
+            name: "Alifia",
+            avatarType: "initials", // 'initials' | 'preset' | 'photo'
+            avatarPreset: "🌸",
+            avatarPhoto: "",
+            zoom: 1,
+            posX: 0,
+            posY: 0
+          },
+          cycle: {
+            startDate: today,
+            durationDays: 30
+          },
+          moods: [
+            { id: "m1", emoji: "😊", label: "Bahagia & Ceria" },
+            { id: "m2", emoji: "🕊️", label: "Tenang & Bersyukur" },
+            { id: "m3", emoji: "🤍", label: "Butuh Dikuatkan" },
+            { id: "m4", emoji: "🌙", label: "Penuh Harap" }
+          ],
+          todayMoodId: "m1",
+          affirmations: [
+            {
+              id: "aff1",
+              text: "Aku yakin Allah mendengar bisikan hatiku yang paling lirih sekalipun, dan menyiapkan yang terbaik pada waktu paling tepat.",
+              category: "Pagi",
+              favorite: true
+            },
+            {
+              id: "aff2",
+              text: "Rezeki yang halal, luas, dan penuh berkah sedang mengalir menuju hidupku melalui jalan yang diridhai Allah.",
+              category: "Pagi",
+              favorite: false
+            },
+            {
+              id: "aff3",
+              text: "Sebelum tidur malam ini, aku melepaskan penat dan memasrahkan seluruh urusanku kepada Sang Maha Penjaga.",
+              category: "Malam",
+              favorite: true
+            },
+            {
+              id: "aff4",
+              text: "Setiap ujian yang singgah membawa hikmah dan kenaikan derajat; Allah tidak pernah membebani melebihi kemampuanku.",
+              category: "Malam",
+              favorite: false
+            }
+          ],
+          currentAffirmationIndex: 0,
+          udzurMode: false,
+          amalanSelectedDate: today,
+          amalanList: [
+            { id: "a1", title: "Shalat Subuh Berjamaah / Tepat Waktu", isPrayerOrUdzurExcluded: true },
+            { id: "a2", title: "Shalat Dzuhur", isPrayerOrUdzurExcluded: true },
+            { id: "a3", title: "Shalat Ashar", isPrayerOrUdzurExcluded: true },
+            { id: "a4", title: "Shalat Maghrib", isPrayerOrUdzurExcluded: true },
+            { id: "a5", title: "Shalat Isya", isPrayerOrUdzurExcluded: true },
+            { id: "a6", title: "Dzikir Pagi & Petang / Istighfar", isPrayerOrUdzurExcluded: false },
+            { id: "a7", title: "Tilawah / Tadabbur Al-Qur'an", isPrayerOrUdzurExcluded: true },
+            { id: "a8", title: "Sedekah Harian & Doa Orang Tua", isPrayerOrUdzurExcluded: false }
+          ],
+          // amalanChecks[dateISO] = { [amalanId]: boolean }
+          amalanChecks: {
+            [today]: { a6: true, a8: true }
+          },
+          sedekahTotal: 25000,
+          sedekahSubuhTotal: 15000,
+          journals: [
+            {
+              id: "j1",
+              date: today,
+              moodId: "m2",
+              title: "Awal Siklus Ikhtiar Jalur Langit",
+              body: "Alhamdulillah hari ini memulai lembaran baru dengan hati yang lebih ringan. Aku membayangkan doa-doa yang kupanjatkan bertumbuh perlahan dalam ridha Allah.",
+              gratitudes: [
+                "Masih diberi napas, kesehatan, dan kesempatan memperbaiki diri",
+                "Dikelilingi orang-orang baik yang mendoakan",
+                "Hati yang mulai belajar ikhlas dan husnudzon"
+              ],
+              surrendered: "Aku pasrahkan seluruh ketakutan masa depan dan ketepatan waktu terkabulnya hajatku kepada Allah Ta'ala."
+            }
+          ],
+          goals: [
+            {
+              id: "g1",
+              title: "Meraih rezeki halal yang lapang & berkah untuk keluarga",
+              dua: "Ya Allah, cukupkanlah aku dengan rezeki-Mu yang halal dari yang haram, dan kayakanlah aku dengan karunia-Mu dari selain-Mu.",
+              fulfilled: false
+            },
+            {
+              id: "g2",
+              title: "Istiqamah shalat dhuha & tahajud di waktu terbaik",
+              dua: "Rabbi ij'alni muqimas-shalati wa min dzurriyyati, rabbana wa taqabbal du'a.",
+              fulfilled: false
+            },
+            {
+              id: "g3",
+              title: "Hati yang senantiasa tenang, lapang, dan dijauhkan dari gelisah",
+              dua: "Allahumma inni a'udzu bika minal hammi wal hazan.",
+              fulfilled: true
+            }
+          ],
+          visions: [
+            {
+              id: "v1",
+              category: "Ibadah & Spiritual",
+              title: "Ketenangan Batin & Kedekatan dengan Al-Qur'an",
+              r3Text: "Aku merasakan damai yang dalam setiap kali membaca dan merenungi ayat-ayat Allah. Suasana rumah terasa teduh, penuh dzikir, dan saling menguatkan.",
+              imageUrl: ""
+            },
+            {
+              id: "v2",
+              category: "Rezeki & Finansial",
+              title: "Kelapangan Finansial & Kemudahan Berbagi",
+              r3Text: "Aku melihat diriku mampu melunasi kebutuhan dengan lega, membantu sesama dengan senyum tulus, dan menjaga amanah dengan penuh kejujuran.",
+              imageUrl: ""
+            }
+          ],
+          miracles: [
+            {
+              id: "mir1",
+              date: today,
+              title: "Pertolongan Tak Terduga di Saat Genting",
+              note: "Sempat merasa buntu di awal hari, lalu datang jalan keluar yang begitu halus dan menenangkan setelah beristighfar."
+            }
+          ],
+          tasbih: {
+            soundEnabled: true,
+            activeDhikrId: "d1",
+            targetCount: 33, // null means infinity
+            sessionCount: 0,
+            todayCount: 33,
+            todayDate: today,
+            totalCount: 132,
+            dhikrs: [
+              {
+                id: "d1",
+                arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+                latin: "Subhanallah wa bihamdihi",
+                meaning: "Maha Suci Allah dan segala puji bagi-Nya"
+              },
+              {
+                id: "d2",
+                arabic: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ",
+                latin: "Astaghfirullahal 'adzim",
+                meaning: "Aku memohon ampun kepada Allah Yang Maha Agung"
+              },
+              {
+                id: "d3",
+                arabic: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+                latin: "Hasbunallah wa ni'mal wakil",
+                meaning: "Cukuplah Allah menjadi Penolong kami dan sebaik-baik Pelindung"
+              },
+              {
+                id: "d4",
+                arabic: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+                latin: "La haula wa la quwwata illa billah",
+                meaning: "Tiada daya dan upaya melainkan dengan pertolongan Allah"
+              }
+            ]
+          },
+          doas: [
+            {
+              id: "doa1",
+              category: "Rezeki & Kelapangan",
+              title: "Doa Pembuka Pintu Rezeki & Keberkahan",
+              arabic: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+              latin: "Allahummakfini bi halalika 'an haramika wa aghnini bi fadhlika 'amman siwaka.",
+              meaning: "Ya Allah, cukupkanlah aku dengan yang halal dan jauhkanlah dari yang haram, serta kayakanlah aku dengan karunia-Mu dari selain-Mu."
+            },
+            {
+              id: "doa2",
+              category: "Ketenangan & Solusi",
+              title: "Doa Penenang Hati & Penghilang Gelisah",
+              arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ الْهَمِّ وَالْحَزَنِ",
+              latin: "Allahumma inni a'udzu bika minal hammi wal hazan.",
+              meaning: "Ya Allah, aku berlindung kepada-Mu dari rasa gundah gulana dan kesedihan yang mendalam."
+            },
+            {
+              id: "doa3",
+              category: "Hajat & Kemudahan",
+              title: "Doa Memohon Kemudahan Segala Urusan",
+              arabic: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+              latin: "Rabbisyrah li shadri wa yassir li amri.",
+              meaning: "Ya Tuhanku, lapangkanlah dadaku dan mudahkanlah segala urusanku."
+            },
+            {
+              id: "doa4",
+              category: "Keteguhan Iman",
+              title: "Doa Memohon Keteguhan Hati",
+              arabic: "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+              latin: "Ya muqallibal qulub tsabbit qalbi 'ala dinik.",
+              meaning: "Wahai Dzat yang membolak-balikkan hati, teguhkanlah hatiku di atas agama-Mu."
+            }
+          ]
+        };
+      }
+
+      // ==================== STATE MANAGEMENT ====================
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          const merged = {
+            ...def,
+            ...parsed,
+            profile: { ...def.profile, ...(parsed.profile || {}) },
+            cycle: { ...def.cycle, ...(parsed.cycle || {}) },
+            tasbih: {
+              ...def.tasbih,
+              ...(parsed.tasbih || {}),
+              dhikrs: Array.isArray(parsed.tasbih?.dhikrs) && parsed.tasbih.dhikrs.length ? parsed.tasbih.dhikrs : def.tasbih.dhikrs
+            }
+          };
+
+          // Roll over daily tasbih counter if date changed
+          const today = getTodayISO(0);
+          if (merged.tasbih.todayDate !== today) {
+            merged.tasbih.todayDate = today;
+            merged.tasbih.todayCount = 0;
+          }
+          if (!merged.amalanSelectedDate) {
+            merged.amalanSelectedDate = today;
+          }
+          return merged;
+        } catch (err) {
+          console.error("Failed to load state:", err);
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error("Failed to save state:", err);
+          showToast("Penyimpanan lokal penuh atau diblokir browser.", "error");
+        }
+      }
+
+      function t(key, params = {}) {
+        const langDict = I18N[state.language] || I18N.id;
+        let str = langDict[key] || I18N.id[key] || key;
+        Object.keys(params).forEach((k) => {
+          str = str.replace(`{${k}}`, params[k]);
+        });
+        return str;
+      }
+
+      // ==================== TOAST NOTIFICATIONS ====================
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+        const el = document.createElement("div");
+        const colorClass =
+          type === "error"
+            ? "bg-rose-600 text-white border-rose-700"
+            : type === "success"
+            ? "bg-emerald-600 text-white border-emerald-700"
+            : "app-surface border";
+        el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 animate-fade-in ${colorClass}`;
+        el.innerHTML = `<span>${escapeHTML(message)}</span><button type="button" onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100 font-bold">✕</button>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          if (el.parentElement) el.remove();
+        }, 3200);
+      }
+
+      function escapeHTML(str = "") {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // ==================== WEB AUDIO API GENTLE SOUND ====================
+      let audioCtx = null;
+      function playGentleTick(isComplete = false) {
+        if (!state.tasbih.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          if (isComplete) {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.22);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.36);
+          } else {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(330, now + 0.06);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.075);
+          }
+        } catch (_) {
+          // Ignore audio errors on restricted devices
+        }
+      }
+
+      // ==================== THEME & LANGUAGE ====================
+      function applyTheme() {
+        const theme = state.theme || "sky";
+        document.documentElement.setAttribute("data-theme", theme);
+        if (theme === "midnight") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+
+        const metaColors = {
+          sky: "#0284c7",
+          pink: "#db2777",
+          emerald: "#059669",
+          midnight: "#090d16"
+        };
+        const metaEl = document.getElementById("metaThemeColor");
+        if (metaEl) metaEl.setAttribute("content", metaColors[theme] || "#0284c7");
+
+        document.querySelectorAll(".theme-choice-btn").forEach((btn) => {
+          const isMatch = btn.getAttribute("data-theme-choice") === theme;
+          btn.classList.toggle("ring-2", isMatch);
+          btn.classList.toggle("font-extrabold", isMatch);
+        });
+      }
+
+      window.setTheme = function (themeName) {
+        state.theme = themeName;
+        saveState();
+        applyTheme();
+        showToast(state.language === "en" ? `Theme switched to ${themeName}` : `Tema diubah ke ${themeName}`, "success");
+      };
+
+      function applyLanguage() {
+        const lang = state.language === "en" ? "en" : "id";
+        document.documentElement.lang = lang;
+
+        // Top & Settings lang buttons
+        const langBtnId = document.getElementById("langBtnId");
+        const langBtnEn = document.getElementById("langBtnEn");
+        if (langBtnId && langBtnEn) {
+          langBtnId.className = lang === "id" ? "px-2 py-1 rounded-lg btn-accent transition-all" : "px-2 py-1 rounded-lg app-muted transition-all";
+          langBtnEn.className = lang === "en" ? "px-2 py-1 rounded-lg btn-accent transition-all" : "px-2 py-1 rounded-lg app-muted transition-all";
+        }
+
+        const sId = document.getElementById("settingsLangId");
+        const sEn = document.getElementById("settingsLangEn");
+        if (sId && sEn) {
+          sId.className = lang === "id" ? "py-2 px-3 rounded-xl text-xs font-bold btn-accent" : "py-2 px-3 rounded-xl text-xs font-bold app-surface border";
+          sEn.className = lang === "en" ? "py-2 px-3 rounded-xl text-xs font-bold btn-accent" : "py-2 px-3 rounded-xl text-xs font-bold app-surface border";
+        }
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          el.textContent = t(key);
+        });
+
+        // Dynamic translated elements
+        const headerTitle = document.getElementById("headerAppTitle");
+        if (headerTitle) headerTitle.textContent = t("appTitle");
+        const headerSub = document.getElementById("headerSubtitle");
+        if (headerSub) headerSub.textContent = t("subtitle");
+
+        renderAll();
+      }
+
+      window.setLanguage = function (lang) {
+        state.language = lang === "en" ? "en" : "id";
+        saveState();
+        applyLanguage();
+      };
+
+      // ==================== NAVIGATION TABS ====================
+      window.switchTab = function (tabName) {
+        const validTabs = ["beranda", "jurnal", "hajat", "tasbih", "pengaturan"];
+        const target = validTabs.includes(tabName) ? tabName : "beranda";
+        state.activeTab = target;
+        saveState();
+
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
+        });
+
+        document.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
+          const isCurrent = btn.getAttribute("data-nav") === target;
+          btn.classList.toggle("nav-active", isCurrent);
+          btn.classList.toggle("app-muted", !isCurrent);
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      // ==================== AVATAR & PROFILE RENDERING ====================
+      function renderAvatarInto(containerEl, sizeClass = "") {
+        if (!containerEl) return;
+        const p = state.profile || {};
+        const name = (p.name || "A").trim();
+        const initials = name
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((w) => w[0]?.toUpperCase() || "")
+          .join("") || "A";
+
+        const zoom = Number(p.zoom) || 1;
+        const posX = Number(p.posX) || 0;
+        const posY = Number(p.posY) || 0;
+        const transformStyle = `transform: translate(${posX}px, ${posY}px) scale(${zoom}); transition: transform 0.15s ease;`;
+
+        if (p.avatarType === "photo" && p.avatarPhoto) {
+          containerEl.innerHTML = `<img src="${p.avatarPhoto}" alt="${escapeHTML(name)}" class="w-full h-full object-cover ${sizeClass}" style="${transformStyle}" onerror="this.style.display='none'; this.parentElement.textContent='${escapeHTML(initials)}';" />`;
+        } else if (p.avatarType === "preset") {
+          containerEl.innerHTML = `<span class="select-none leading-none" style="${transformStyle}">${escapeHTML(p.avatarPreset || "🌸")}</span>`;
+        } else {
+          containerEl.innerHTML = `<span class="select-none leading-none" style="${transformStyle}">${escapeHTML(initials)}</span>`;
+        }
+      }
+
+      function renderProfileUI() {
+        const name = (state.profile.name || "Alifia").trim();
+        const headerName = document.getElementById("headerUserName");
+        if (headerName) headerName.textContent = name;
+
+        const homeGreet = document.getElementById("homeGreetingText");
+        if (homeGreet) homeGreet.textContent = `${t("greetingPrefix")} ${name}`;
+
+        const homeGreetSub = document.getElementById("homeGreetingSub");
+        if (homeGreetSub) homeGreetSub.textContent = t("greetingSub");
+
+        const dateEl = document.getElementById("homeDateFormatted");
+        if (dateEl) dateEl.textContent = formatDisplayDate(getTodayISO(0), state.language);
+
+        renderAvatarInto(document.getElementById("headerAvatarContainer"));
+        renderAvatarInto(document.getElementById("homeAvatarContainer"));
+      }
+
+      // ==================== PROFILE & AVATAR MODAL ====================
+      window.openProfileModal = function () {
+        const draft = JSON.parse(JSON.stringify(state.profile));
+
+        const presetButtonsHTML = PRESET_AVATARS.map(
+          (emo) => `<button type="button" data-preset="${emo}" class="prof-preset-btn w-10 h-10 rounded-xl app-subtle border text-lg flex items-center justify-center hover:scale-105 transition">${emo}</button>`
+        ).join("");
+
+        openModal({
+          title: t("editProfilePhoto"),
+          bodyHTML: `
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Display Name" : "Nama Panggilan"}</label>
+                <input type="text" id="profNameInput" value="${escapeHTML(draft.name)}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              </div>
+
+              <!-- Live Preview & Zoom/Offset Controls -->
+              <div class="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-2xl app-subtle border">
+                <div id="profLivePreview" class="w-24 h-24 rounded-2xl overflow-hidden flex items-center justify-center text-3xl font-bold btn-accent shrink-0 shadow"></div>
+                <div class="flex-1 w-full space-y-2.5">
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span>Zoom</span>
+                      <span id="profZoomVal">${Number(draft.zoom || 1).toFixed(1)}x</span>
+                    </div>
+                    <input type="range" id="profZoomRange" min="0.7" max="2.2" step="0.1" value="${draft.zoom || 1}" class="w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span>${state.language === "en" ? "Horizontal (X)" : "Posisi Horizontal (X)"}</span>
+                      <span id="profPosXVal">${draft.posX || 0}px</span>
+                    </div>
+                    <input type="range" id="profPosXRange" min="-30" max="30" step="1" value="${draft.posX || 0}" class="w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span>${state.language === "en" ? "Vertical (Y)" : "Posisi Vertical (Y)"}</span>
+                      <span id="profPosYVal">${draft.posY || 0}px</span>
+                    </div>
+                    <input type="range" id="profPosYRange" min="-30" max="30" step="1" value="${draft.posY || 0}" class="w-full" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Avatar Source Selector -->
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold">${state.language === "en" ? "Avatar Source" : "Sumber Foto / Avatar"}</span>
+                  <button type="button" id="profResetPosBtn" class="text-xs font-semibold underline app-muted">Reset Posisi &amp; Zoom</button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="profUseInitialsBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">
+                    ${state.language === "en" ? "Use Initials" : "Pakai Inisial"}
+                  </button>
+                  <label class="px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent cursor-pointer">
+                    ${state.language === "en" ? "Upload Photo" : "Unggah Foto"}
+                    <input type="file" id="profPhotoFileInput" accept="image/*" class="hidden" />
+                  </label>
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-1">${presetButtonsHTML}</div>
+              </div>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="profSaveBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Save Profile" : "Simpan Profil"}</button>
+          `,
+          onMount() {
+            const nameInput = document.getElementById("profNameInput");
+            const zoomRange = document.getElementById("profZoomRange");
+            const posXRange = document.getElementById("profPosXRange");
+            const posYRange = document.getElementById("profPosYRange");
+            const previewEl = document.getElementById("profLivePreview");
+
+            function syncPreview() {
+              draft.name = nameInput.value.trim() || "Alifia";
+              draft.zoom = parseFloat(zoomRange.value) || 1;
+              draft.posX = parseInt(posXRange.value, 10) || 0;
+              draft.posY = parseInt(posYRange.value, 10) || 0;
+
+              document.getElementById("profZoomVal").textContent = `${draft.zoom.toFixed(1)}x`;
+              document.getElementById("profPosXVal").textContent = `${draft.posX}px`;
+              document.getElementById("profPosYVal").textContent = `${draft.posY}px`;
+
+              // Temporarily render with draft
+              const prevProfile = state.profile;
+              state.profile = draft;
+              renderAvatarInto(previewEl);
+              state.profile = prevProfile;
+            }
+
+            syncPreview();
+            nameInput.addEventListener("input", syncPreview);
+            zoomRange.addEventListener("input", syncPreview);
+            posXRange.addEventListener("input", syncPreview);
+            posYRange.addEventListener("input", syncPreview);
+
+            document.getElementById("profUseInitialsBtn").addEventListener("click", () => {
+              draft.avatarType = "initials";
+              syncPreview();
+            });
+
+            document.querySelectorAll(".prof-preset-btn").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                draft.avatarType = "preset";
+                draft.avatarPreset = btn.getAttribute("data-preset");
+                syncPreview();
+              });
+            });
+
+            document.getElementById("profPhotoFileInput").addEventListener("change", (ev) => {
+              const file = ev.target.files?.[0];
+              if (!file) return;
+              if (file.size > 1.8 * 1024 * 1024) {
+                showToast(state.language === "en" ? "Photo size should be under 1.8MB" : "Ukuran foto sebaiknya di bawah 1.8MB", "error");
+                return;
+              }
+              const reader = new FileReader();
+              reader.onload = () => {
+                draft.avatarType = "photo";
+                draft.avatarPhoto = reader.result;
+                syncPreview();
+              };
+              reader.readAsDataURL(file);
+            });
+
+            document.getElementById("profResetPosBtn").addEventListener("click", () => {
+              draft.zoom = 1;
+              draft.posX = 0;
+              draft.posY = 0;
+              zoomRange.value = 1;
+              posXRange.value = 0;
+              posYRange.value = 0;
+              syncPreview();
+            });
+
+            document.getElementById("profSaveBtn").addEventListener("click", () => {
+              syncPreview();
+              state.profile = draft;
+              saveState();
+              renderProfileUI();
+              closeAppModal();
+              showToast(state.language === "en" ? "Profile updated" : "Profil berhasil diperbarui", "success");
+            });
+          }
+        });
+      };
+
+      // ==================== 30-DAY IKHTIAR CYCLE ====================
+      function computeCycleInfo() {
+        const duration = Number(state.cycle?.durationDays) || 30;
+        const startStr = state.cycle?.startDate || getTodayISO(0);
+        const [sy, sm, sd] = startStr.split("-").map(Number);
+        const startDt = new Date(sy, (sm || 1) - 1, sd || 1);
+        const now = new Date();
+        const todayDt = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        const diffDays = Math.floor((todayDt - startDt) / (1000 * 60 * 60 * 24));
+        const dayNumber = Math.min(duration, Math.max(1, diffDays + 1));
+        const remaining = Math.max(0, duration - dayNumber);
+        const percent = Math.min(100, Math.round((dayNumber / duration) * 100));
+        const quote = SKY_QUOTES[(dayNumber - 1) % SKY_QUOTES.length];
+
+        return { dayNumber, remaining, percent, startStr, duration, quote };
+      }
+
+      function renderCycleUI() {
+        const info = computeCycleInfo();
+        const dayLabel = document.getElementById("cycleDayLabel");
+        if (dayLabel) dayLabel.textContent = t("dayOf30", { day: info.dayNumber });
+
+        const remLabel = document.getElementById("cycleRemainingLabel");
+        if (remLabel) remLabel.textContent = t("daysLeft", { left: info.remaining });
+
+        const startTxt = document.getElementById("cycleStartDateText");
+        if (startTxt) startTxt.textContent = `${state.language === "en" ? "Start" : "Mulai"}: ${formatShortDate(info.startStr, state.language)}`;
+
+        const pctTxt = document.getElementById("cyclePercentText");
+        if (pctTxt) pctTxt.textContent = `${info.percent}%`;
+
+        const bar = document.getElementById("cycleProgressBar");
+        if (bar) bar.style.width = `${info.percent}%`;
+
+        const quoteEl = document.getElementById("cycleQuoteText");
+        if (quoteEl) quoteEl.textContent = `"${info.quote}"`;
+
+        const streakBadge = document.getElementById("headerStreakText");
+        if (streakBadge) {
+          streakBadge.textContent = state.language === "en" ? `${info.dayNumber} Days` : `${info.dayNumber} Hari`;
+        }
+      }
+
+      window.openCycleModal = function () {
+        const today = getTodayISO(0);
+        openModal({
+          title: t("cycleTitle"),
+          bodyHTML: `
+            <div class="space-y-4">
+              <p class="text-xs app-muted leading-relaxed">
+                ${state.language === "en"
+                  ? "Set a custom start date for your 30-day ikhtiar cycle or start a fresh 30-day cycle from today."
+                  : "Atur tanggal mulai siklus ikhtiar 30 hari atau mulai siklus 30 hari baru terhitung mulai hari ini."}
+              </p>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Cycle Start Date" : "Tanggal Mulai Siklus"}</label>
+                <input type="date" id="cycleStartDateInput" value="${escapeHTML(state.cycle.startDate || today)}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              </div>
+              <button type="button" id="startFreshCycleTodayBtn" class="w-full py-2.5 rounded-xl text-xs font-bold app-subtle border hover:opacity-90">
+                🌱 ${state.language === "en" ? "Start New 30-Day Cycle Today" : "Mulai Siklus 30 Hari Baru Hari Ini"}
+              </button>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="saveCycleDateBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Save Cycle" : "Simpan Siklus"}</button>
+          `,
+          onMount() {
+            const dateInput = document.getElementById("cycleStartDateInput");
+            document.getElementById("startFreshCycleTodayBtn").addEventListener("click", () => {
+              dateInput.value = today;
+              state.cycle.startDate = today;
+              state.cycle.durationDays = 30;
+              saveState();
+              renderCycleUI();
+              closeAppModal();
+              showToast(state.language === "en" ? "Started a fresh 30-day cycle today!" : "Siklus 30 hari baru dimulai hari ini!", "success");
+            });
+
+            document.getElementById("saveCycleDateBtn").addEventListener("click", () => {
+              if (!dateInput.value) return;
+              state.cycle.startDate = dateInput.value;
+              state.cycle.durationDays = 30;
+              saveState();
+              renderCycleUI();
+              closeAppModal();
+              showToast(state.language === "en" ? "Cycle start date updated" : "Tanggal mulai siklus diperbarui", "success");
+            });
+          }
+        });
+      };
+
+      // ==================== AFFIRMATIONS & MOOD ====================
+      let affirmationFilter = "Semua";
+
+      function getCurrentHomeAffirmation() {
+        if (!state.affirmations.length) {
+          return { id: "default", text: "Allah Maha Baik dan selalu bersama hamba-Nya.", category: "Pagi", favorite: false };
+        }
+        const idx = state.currentAffirmationIndex % state.affirmations.length;
+        return state.affirmations[idx];
+      }
+
+      function renderHomeAffirmation() {
+        const aff = getCurrentHomeAffirmation();
+        const textEl = document.getElementById("homeAffirmationText");
+        const catEl = document.getElementById("homeAffirmationCat");
+        const favBtn = document.getElementById("homeAffFavBtn");
+
+        if (textEl) textEl.textContent = `"${aff.text}"`;
+        if (catEl) catEl.textContent = `${state.language === "en" ? "Category" : "Kategori"}: ${aff.category}`;
+        if (favBtn) favBtn.textContent = aff.favorite ? "❤️" : "🤍";
+      }
+
+      window.shuffleHomeAffirmation = function () {
+        if (state.affirmations.length <= 1) return;
+        let nextIdx = Math.floor(Math.random() * state.affirmations.length);
+        if (nextIdx === state.currentAffirmationIndex) {
+          nextIdx = (state.currentAffirmationIndex + 1) % state.affirmations.length;
+        }
+        state.currentAffirmationIndex = nextIdx;
+        saveState();
+        renderHomeAffirmation();
+      };
+
+      window.toggleCurrentHomeAffirmationFav = function () {
+        const aff = getCurrentHomeAffirmation();
+        const target = state.affirmations.find((a) => a.id === aff.id);
+        if (target) {
+          target.favorite = !target.favorite;
+          saveState();
+          renderHomeAffirmation();
+          renderAffirmationCollection();
+        }
+      };
+
+      window.openAddAffirmationModal = function () {
+        openModal({
+          title: t("addAffirmation"),
+          bodyHTML: `
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Category" : "Kategori"}</label>
+                <select id="newAffCategory" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none">
+                  <option value="Pagi">Pagi</option>
+                  <option value="Malam">Malam</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Affirmation Text" : "Isi Afirmasi"}</label>
+                <textarea id="newAffText" rows="4" placeholder="${state.language === "en" ? "Write a gentle, faith-filled affirmation..." : "Tuliskan afirmasi yang menenangkan & penuh harap..."}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none"></textarea>
+              </div>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="saveNewAffBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Save" : "Simpan"}</button>
+          `,
+          onMount() {
+            document.getElementById("saveNewAffBtn").addEventListener("click", () => {
+              const cat = document.getElementById("newAffCategory").value;
+              const txt = document.getElementById("newAffText").value.trim();
+              if (!txt) {
+                showToast(state.language === "en" ? "Please enter affirmation text" : "Masukkan teks afirmasi terlebih dahulu", "error");
+                return;
+              }
+              state.affirmations.unshift({
+                id: "aff_" + Date.now(),
+                text: txt,
+                category: cat,
+                favorite: false
+              });
+              state.currentAffirmationIndex = 0;
+              saveState();
+              renderHomeAffirmation();
+              renderAffirmationCollection();
+              closeAppModal();
+              showToast(state.language === "en" ? "Affirmation added" : "Afirmasi baru ditambahkan", "success");
+            });
+          }
+        });
+      };
+
+      function renderMoodUI() {
+        const grid = document.getElementById("homeMoodGrid");
+        const journalChips = document.getElementById("journalMoodChips");
+        if (!grid) return;
+
+        grid.innerHTML = state.moods
+          .map((m) => {
+            const active = state.todayMoodId === m.id;
+            return `<button type="button" onclick="selectTodayMood('${m.id}')" class="px-3 py-2 rounded-2xl border text-left text-xs font-semibold flex items-center gap-2 transition ${active ? "btn-accent shadow-xs" : "app-subtle hover:opacity-85"}">
+              <span class="text-base">${escapeHTML(m.emoji)}</span>
+              <span class="truncate">${escapeHTML(m.label)}</span>
+            </button>`;
+          })
+          .join("");
+
+        if (journalChips) {
+          journalChips.innerHTML = state.moods
+            .map((m) => {
+              const active = state.todayMoodId === m.id;
+              return `<button type="button" onclick="selectTodayMood('${m.id}')" class="px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition ${active ? "btn-accent" : "app-subtle hover:opacity-85"}">
+                <span>${escapeHTML(m.emoji)}</span>
+                <span>${escapeHTML(m.label)}</span>
+              </button>`;
+            })
+            .join("");
+        }
+      }
+
+      window.selectTodayMood = function (moodId) {
+        state.todayMoodId = moodId;
+        saveState();
+        renderMoodUI();
+      };
+
+      window.openMoodManagerModal = function () {
+        function renderMoodModalBody() {
+          const listHTML = state.moods
+            .map(
+              (m) => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl app-subtle border">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+                  <span>${escapeHTML(m.emoji)}</span>
+                  <span>${escapeHTML(m.label)}</span>
+                </div>
+                ${state.moods.length > 1 ? `<button type="button" data-del-mood="${m.id}" class="text-xs font-bold text-rose-600 dark:text-rose-400 px-2 py-1">✕</button>` : ""}
+              </div>`
+            )
+            .join("");
+
+          return `
+            <div class="space-y-4">
+              <div class="space-y-2 max-h-48 overflow-y-auto custom-scroll">${listHTML}</div>
+              <div class="pt-3 border-t space-y-2" style="border-color: var(--border-color);">
+                <label class="block text-xs font-bold">${state.language === "en" ? "Add New Mood" : "Tambah Mood Baru"}</label>
+                <div class="flex gap-2">
+                  <input type="text" id="newMoodEmoji" value="🌸" maxlength="4" class="w-16 px-2.5 py-2 rounded-xl app-subtle border text-center text-sm outline-none" />
+                  <input type="text" id="newMoodLabel" placeholder="${state.language === "en" ? "Mood name..." : "Nama mood..."}" class="flex-1 px-3 py-2 rounded-xl app-subtle border text-sm outline-none" />
+                  <button type="button" id="addMoodItemBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold btn-accent">${state.language === "en" ? "Add" : "Tambah"}</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        openModal({
+          title: t("manageMoods"),
+          bodyHTML: renderMoodModalBody(),
+          footerHTML: `<button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Done" : "Selesai"}</button>`,
+          onMount() {
+            const bodyEl = document.getElementById("appModalBody");
+            function bindEvents() {
+              bodyEl.querySelectorAll("[data-del-mood]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  const id = btn.getAttribute("data-del-mood");
+                  state.moods = state.moods.filter((item) => item.id !== id);
+                  if (state.todayMoodId === id && state.moods[0]) {
+                    state.todayMoodId = state.moods[0].id;
+                  }
+                  saveState();
+                  renderMoodUI();
+                  bodyEl.innerHTML = renderMoodModalBody();
+                  bindEvents();
+                });
+              });
+
+              const addBtn = bodyEl.querySelector("#addMoodItemBtn");
+              if (addBtn) {
+                addBtn.addEventListener("click", () => {
+                  const emo = (bodyEl.querySelector("#newMoodEmoji").value || "✨").trim();
+                  const lbl = bodyEl.querySelector("#newMoodLabel").value.trim();
+                  if (!lbl) return;
+                  const newId = "m_" + Date.now();
+                  state.moods.push({ id: newId, emoji: emo, label: lbl });
+                  state.todayMoodId = newId;
+                  saveState();
+                  renderMoodUI();
+                  bodyEl.innerHTML = renderMoodModalBody();
+                  bindEvents();
+                });
+              }
+            }
+            bindEvents();
+          }
+        });
+      };
+
+      // ==================== SHALAT & AMALAN + UDZUR MODE ====================
+      window.toggleUdzurMode = function (checked) {
+        state.udzurMode = Boolean(checked);
+        saveState();
+        renderAmalanSection();
+      };
+
+      window.shiftAmalanDate = function (deltaDays) {
+        const base = state.amalanSelectedDate || getTodayISO(0);
+        const [y, m, d] = base.split("-").map(Number);
+        const dt = new Date(y, (m || 1) - 1, (d || 1) + deltaDays);
+        const ny = dt.getFullYear();
+        const nm = String(dt.getMonth() + 1).padStart(2, "0");
+        const nd = String(dt.getDate()).padStart(2, "0");
+        state.amalanSelectedDate = `${ny}-${nm}-${nd}`;
+        saveState();
+        renderAmalanSection();
+      };
+
+      function getApplicableAmalanForDate(dateISO) {
+        if (state.udzurMode) {
+          return state.amalanList.filter((item) => !item.isPrayerOrUdzurExcluded);
+        }
+        return state.amalanList;
+      }
+
+      function renderAmalanSection() {
+        const todayISO = getTodayISO(0);
+        const selectedDate = state.amalanSelectedDate || todayISO;
+
+        const toggleEl = document.getElementById("udzurModeToggle");
+        if (toggleEl) toggleEl.checked = Boolean(state.udzurMode);
+
+        const bannerEl = document.getElementById("udzurBanner");
+        if (bannerEl) bannerEl.classList.toggle("hidden", !state.udzurMode);
+
+        const dateLabel = document.getElementById("amalanDateLabel");
+        const dateISOEl = document.getElementById("amalanDateISO");
+        if (dateLabel) {
+          if (selectedDate === todayISO) {
+            dateLabel.textContent = state.language === "en" ? "Today" : "Hari Ini";
+          } else {
+            dateLabel.textContent = formatShortDate(selectedDate, state.language);
+          }
+        }
+        if (dateISOEl) dateISOEl.textContent = formatDisplayDate(selectedDate, state.language);
+
+        const sedekahHome = document.getElementById("homeSedekahAmount");
+        if (sedekahHome) sedekahHome.textContent = formatRupiah(state.sedekahTotal);
+
+        const dayChecks = state.amalanChecks[selectedDate] || {};
+        const applicable = getApplicableAmalanForDate(selectedDate);
+        const totalApplicable = applicable.length;
+        const completedApplicable = applicable.filter((item) => Boolean(dayChecks[item.id])).length;
+        const pct = totalApplicable > 0 ? Math.round((completedApplicable / totalApplicable) * 100) : 0;
+
+        const pctText = document.getElementById("amalanProgressText");
+        if (pctText) pctText.textContent = `${pct}% (${completedApplicable}/${totalApplicable})`;
+
+        const pctBar = document.getElementById("amalanProgressBar");
+        if (pctBar) pctBar.style.width = `${pct}%`;
+
+        const listContainer = document.getElementById("amalanChecklistContainer");
+        if (!listContainer) return;
+
+        if (!state.amalanList.length) {
+          listContainer.innerHTML = `<p class="text-xs app-muted col-span-full py-4 text-center">${state.language === "en" ? "No amalan items yet. Click + New Amalan." : "Belum ada daftar amalan. Klik + Amalan baru."}</p>`;
+          return;
+        }
+
+        listContainer.innerHTML = state.amalanList
+          .map((item) => {
+            const excludedByUdzur = state.udzurMode && item.isPrayerOrUdzurExcluded;
+            const checked = !excludedByUdzur && Boolean(dayChecks[item.id]);
+
+            return `<div class="p-3 rounded-2xl border flex items-center justify-between gap-2 transition ${
+              excludedByUdzur ? "opacity-50 app-subtle" : checked ? "app-subtle border-emerald-400/60" : "app-surface"
+            }">
+              <label class="flex items-center gap-3 flex-1 min-w-0 ${excludedByUdzur ? "cursor-not-allowed" : "cursor-pointer"}">
+                <input type="checkbox" ${checked ? "checked" : ""} ${excludedByUdzur ? "disabled" : ""} onchange="toggleAmalanItem('${item.id}', this.checked)" class="w-4 h-4 rounded shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-semibold truncate ${checked ? "line-through opacity-75" : ""}">${escapeHTML(item.title)}</div>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    ${item.isPrayerOrUdzurExcluded ? `<span class="text-[10px] px-2 py-0.5 rounded-full badge-accent border font-semibold">Udzur</span>` : ""}
+                    ${excludedByUdzur ? `<span class="text-[10px] app-muted">${state.language === "en" ? "Excluded in Udzur mode" : "Dikecualikan saat Mode Udzur"}</span>` : ""}
+                  </div>
+                </div>
+              </label>
+              <button type="button" onclick="deleteAmalanItem('${item.id}')" class="p-1.5 rounded-lg text-xs app-muted hover:text-rose-600" title="Hapus">✕</button>
+            </div>`;
+          })
+          .join("");
+      }
+
+      window.toggleAmalanItem = function (amalanId, isChecked) {
+        const dateISO = state.amalanSelectedDate || getTodayISO(0);
+        if (!state.amalanChecks[dateISO]) state.amalanChecks[dateISO] = {};
+        state.amalanChecks[dateISO][amalanId] = Boolean(isChecked);
+        saveState();
+        renderAmalanSection();
+      };
+
+      window.fillAllTodayAmalan = function () {
+        const dateISO = state.amalanSelectedDate || getTodayISO(0);
+        if (!state.amalanChecks[dateISO]) state.amalanChecks[dateISO] = {};
+        const applicable = getApplicableAmalanForDate(dateISO);
+        applicable.forEach((item) => {
+          state.amalanChecks[dateISO][item.id] = true;
+        });
+        saveState();
+        renderAmalanSection();
+        showToast(state.language === "en" ? "Checked applicable items for this day" : "Semua amalan yang berlaku pada hari ini diceklis", "success");
+      };
+
+      window.resetTodayAmalan = function () {
+        const dateISO = state.amalanSelectedDate || getTodayISO(0);
+        state.amalanChecks[dateISO] = {};
+        saveState();
+        renderAmalanSection();
+        showToast(state.language === "en" ? "Checklist reset for this day" : "Ceklis hari ini direset", "info");
+      };
+
+      window.deleteAmalanItem = function (amalanId) {
+        state.amalanList = state.amalanList.filter((i) => i.id !== amalanId);
+        saveState();
+        renderAmalanSection();
+      };
+
+      window.openAddAmalanModal = function () {
+        openModal({
+          title: state.language === "en" ? "Add New Amalan" : "Tambah Amalan Baru",
+          bodyHTML: `
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Amalan Name" : "Nama Amalan"}</label>
+                <input type="text" id="newAmalanTitle" placeholder="${state.language === "en" ? "e.g., Shalat Dhuha / Istighfar 100x" : "Misal: Shalat Dhuha / Istighfar 100x"}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              </div>
+              <label class="flex items-start gap-2.5 p-3 rounded-2xl app-subtle border cursor-pointer">
+                <input type="checkbox" id="newAmalanUdzurExclude" class="w-4 h-4 mt-0.5 rounded" />
+                <span class="text-xs leading-relaxed font-medium">
+                  ${state.language === "en"
+                    ? "Exclude during Menstruation / Udzur Mode (Kecualikan saat Mode Haid / Udzur)"
+                    : "Kecualikan saat Mode Haid / Udzur"}
+                </span>
+              </label>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="saveNewAmalanBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Save" : "Simpan"}</button>
+          `,
+          onMount() {
+            document.getElementById("saveNewAmalanBtn").addEventListener("click", () => {
+              const title = document.getElementById("newAmalanTitle").value.trim();
+              const excl = document.getElementById("newAmalanUdzurExclude").checked;
+              if (!title) {
+                showToast(state.language === "en" ? "Please enter amalan name" : "Masukkan nama amalan", "error");
+                return;
+              }
+              state.amalanList.push({
+                id: "am_" + Date.now(),
+                title,
+                isPrayerOrUdzurExcluded: excl
+              });
+              saveState();
+              renderAmalanSection();
+              closeAppModal();
+              showToast(state.language === "en" ? "Amalan added" : "Amalan baru ditambahkan", "success");
+            });
+          }
+        });
+      };
+
+      window.openAmalanHistoryModal = function () {
+        const rows = [];
+        for (let i = 0; i < 7; i++) {
+          const iso = getTodayISO(-i);
+          const applicable = getApplicableAmalanForDate(iso);
+          const checks = state.amalanChecks[iso] || {};
+          const done = applicable.filter((a) => Boolean(checks[a.id])).length;
+          const total = applicable.length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          rows.push(`
+            <div class="p-3 rounded-2xl app-subtle border flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs sm:text-sm font-bold">${i === 0 ? (state.language === "en" ? "Today" : "Hari Ini") : formatDisplayDate(iso, state.language)}</div>
+                <div class="text-[11px] app-muted">${iso}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs sm:text-sm font-bold">${pct}%</div>
+                <div class="text-[11px] app-muted">${done}/${total}</div>
+              </div>
+            </div>
+          `);
+        }
+
+        openModal({
+          title: state.language === "en" ? "Last 7 Days History" : "Riwayat 7 Hari Terakhir",
+          bodyHTML: `<div class="space-y-2.5">${rows.join("")}</div>`,
+          footerHTML: `<button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Close" : "Tutup"}</button>`
+        });
+      };
+
+      window.openSedekahModal = function (mode = "regular") {
+        const isSubuh = mode === "subuh";
+        openModal({
+          title: isSubuh ? t("addSedekahSubuh") : (state.language === "en" ? "Update Total Sedekah" : "Tambah / Atur Total Sedekah"),
+          bodyHTML: `
+            <div class="space-y-3">
+              <p class="text-xs app-muted">
+                ${state.language === "en" ? "Enter amount to add (Rp):" : "Masukkan nominal sedekah yang ingin ditambahkan (Rp):"}
+              </p>
+              <input type="number" id="sedekahAddInput" min="0" step="1000" placeholder="10000" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-amt="5000" class="sed-quick px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">+ Rp 5.000</button>
+                <button type="button" data-amt="10000" class="sed-quick px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">+ Rp 10.000</button>
+                <button type="button" data-amt="25000" class="sed-quick px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">+ Rp 25.000</button>
+                <button type="button" data-amt="50000" class="sed-quick px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border">+ Rp 50.000</button>
+              </div>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="confirmSedekahBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Add" : "Tambahkan"}</button>
+          `,
+          onMount() {
+            const inp = document.getElementById("sedekahAddInput");
+            document.querySelectorAll(".sed-quick").forEach((b) => {
+              b.addEventListener("click", () => {
+                inp.value = b.getAttribute("data-amt");
+              });
+            });
+            document.getElementById("confirmSedekahBtn").addEventListener("click", () => {
+              const val = Number(inp.value) || 0;
+              if (val <= 0) {
+                showToast(state.language === "en" ? "Enter a positive amount" : "Masukkan nominal lebih dari 0", "error");
+                return;
+              }
+              if (isSubuh) {
+                state.sedekahSubuhTotal = (Number(state.sedekahSubuhTotal) || 0) + val;
+              }
+              state.sedekahTotal = (Number(state.sedekahTotal) || 0) + val;
+              saveState();
+              renderAmalanSection();
+              renderVisionAndMiracles();
+              closeAppModal();
+              showToast(state.language === "en" ? `Added ${formatRupiah(val)}` : `Sedekah ${formatRupiah(val)} tercatat!`, "success");
+            });
+          }
+        });
+      };
+
+      // ==================== JURNAL ("SCRIPTING & HUSNUDZON BILLAH") ====================
+      window.showJournalView = function (view) {
+        const writeSec = document.getElementById("journalWriteSection");
+        const archSec = document.getElementById("journalArchiveSection");
+        const btnW = document.getElementById("btnViewWriteJournal");
+        const btnA = document.getElementById("btnViewArchiveJournal");
+
+        const isArchive = view === "archive";
+        if (writeSec) writeSec.classList.toggle("hidden", isArchive);
+        if (archSec) archSec.classList.toggle("hidden", !isArchive);
+
+        if (btnW && btnA) {
+          btnW.className = !isArchive
+            ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent flex items-center gap-1.5"
+            : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5";
+          btnA.className = isArchive
+            ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent flex items-center gap-1.5"
+            : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border hover:opacity-90 transition flex items-center gap-1.5";
+        }
+        if (isArchive) renderJournalArchive();
+      };
+
+      window.scrollToAffirmationCollection = function () {
+        const el = document.getElementById("affirmationCollectionSection");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      };
+
+      window.toggleSkyGuidePanel = function () {
+        const panel = document.getElementById("skyGuidePanel");
+        const arrow = document.getElementById("skyGuideArrow");
+        if (!panel) return;
+        const willOpen = panel.classList.contains("hidden");
+        panel.classList.toggle("hidden", !willOpen);
+        if (arrow) arrow.textContent = willOpen ? "▴" : "▾";
+      };
+
+      function get4RTemplateText() {
+        return [
+          "1. RIDHA & SYUKUR:",
+          "Alhamdulillah ya Allah atas segala nikmat yang hadir hari ini...",
+          "",
+          "2. RINCI & INDRAWI:",
+          "Aku merasakan ketenangan dan keberkahan saat hajat ini terwujud dengan indah...",
+          "",
+          "3. RENCANA & IKHTIAR:",
+          "Langkah nyata yang akan aku lakukan hari ini adalah...",
+          "",
+          "4. REDHA & TAWAKAL:",
+          "Ya Allah, aku serahkan sepenuhnya waktu, cara, dan hasil terbaik kepada-Mu."
+        ].join("\n");
+      }
+
+      window.insert4RTemplateToJournal = function () {
+        showJournalView("write");
+        const ta = document.getElementById("journalBodyTextarea");
+        if (!ta) return;
+        const tpl = get4RTemplateText();
+        ta.value = ta.value.trim() ? `${ta.value.trim()}\n\n${tpl}` : tpl;
+        updateJournalCounters();
+        ta.focus();
+        showToast(state.language === "en" ? "4R template inserted" : "Template 4R dimasukkan ke jurnal", "success");
+      };
+
+      window.applyJournalPrompt = function (promptKey) {
+        const ta = document.getElementById("journalBodyTextarea");
+        if (!ta) return;
+        const map = {
+          "4R": get4RTemplateText(),
+          "Bebas": "Bismillah... hari ini hatiku ingin bercerita dengan jujur kepada Allah tentang...",
+          "Curhat": "Ya Allah, aku datang membawa isi hatiku apa adanya. Di balik rasa ini, aku tahu Engkau Maha Memahami...",
+          "Evaluasi": "Evaluasi lembut hari ini: hal yang sudah berjalan baik adalah..., dan yang ingin kuperbaiki pelan-pelan adalah...",
+          "Rencana": "Rencana ikhtiarku ke depan dengan ridha Allah adalah..."
+        };
+        const chosen = map[promptKey] || "";
+        if (!chosen) return;
+        ta.value = ta.value.trim() ? `${ta.value.trim()}\n\n${chosen}` : chosen;
+        updateJournalCounters();
+        ta.focus();
+      };
+
+      window.updateJournalCounters = function () {
+        const ta = document.getElementById("journalBodyTextarea");
+        const counterEl = document.getElementById("journalWordCharCount");
+        if (!ta || !counterEl) return;
+        const text = ta.value || "";
+        const charCount = text.length;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        counterEl.textContent =
+          state.language === "en"
+            ? `${words} words • ${charCount} chars`
+            : `${words} kata • ${charCount} karakter`;
+      };
+
+      window.clearJournalForm = function () {
+        const titleEl = document.getElementById("journalTitleInput");
+        const bodyEl = document.getElementById("journalBodyTextarea");
+        const g1 = document.getElementById("gratitude1Input");
+        const g2 = document.getElementById("gratitude2Input");
+        const g3 = document.getElementById("gratitude3Input");
+        const surr = document.getElementById("surrenderedMatterInput");
+        if (titleEl) titleEl.value = "";
+        if (bodyEl) bodyEl.value = "";
+        if (g1) g1.value = "";
+        if (g2) g2.value = "";
+        if (g3) g3.value = "";
+        if (surr) surr.value = "";
+        updateJournalCounters();
+      };
+
+      window.saveJournalEntry = function () {
+        const dateVal = document.getElementById("journalDateInput")?.value || getTodayISO(0);
+        const titleVal = document.getElementById("journalTitleInput")?.value.trim() || "";
+        const bodyVal = document.getElementById("journalBodyTextarea")?.value.trim() || "";
+        const g1 = document.getElementById("gratitude1Input")?.value.trim() || "";
+        const g2 = document.getElementById("gratitude2Input")?.value.trim() || "";
+        const g3 = document.getElementById("gratitude3Input")?.value.trim() || "";
+        const surr = document.getElementById("surrenderedMatterInput")?.value.trim() || "";
+
+        if (!bodyVal && !g1 && !g2 && !g3 && !surr) {
+          showToast(state.language === "en" ? "Please write something in your journal first" : "Tuliskan isi jurnal atau rasa syukurmu terlebih dahulu", "error");
+          return;
+        }
+
+        const entry = {
+          id: "j_" + Date.now(),
+          date: dateVal,
+          moodId: state.todayMoodId,
+          title: titleVal || (state.language === "en" ? "Jalur Langit Note" : "Catatan Jalur Langit"),
+          body: bodyVal,
+          gratitudes: [g1, g2, g3].filter(Boolean),
+          surrendered: surr
+        };
+
+        state.journals.unshift(entry);
+        saveState();
+        updateJournalArchiveCountLabel();
+        clearJournalForm();
+        showToast(state.language === "en" ? "Manifestation journal saved!" : "Jurnal manifestasi berhasil disimpan!", "success");
+      };
+
+      function updateJournalArchiveCountLabel() {
+        const lbl = document.getElementById("journalArchiveBtnText");
+        if (lbl) lbl.textContent = t("archiveCount", { count: state.journals.length });
+      }
+
+      function renderJournalArchive() {
+        const listEl = document.getElementById("journalArchiveList");
+        if (!listEl) return;
+        if (!state.journals.length) {
+          listEl.innerHTML = `<p class="text-xs app-muted py-6 text-center">${state.language === "en" ? "No saved journals yet." : "Belum ada jurnal tersimpan di arsip."}</p>`;
+          return;
+        }
+
+        listEl.innerHTML = state.journals
+          .map((j) => {
+            const mood = state.moods.find((m) => m.id === j.moodId);
+            const gratHTML =
+              j.gratitudes && j.gratitudes.length
+                ? `<ul class="list-disc list-inside text-xs space-y-0.5 mt-2">${j.gratitudes.map((g) => `<li>${escapeHTML(g)}</li>`).join("")}</ul>`
+                : "";
+            const surrHTML = j.surrendered
+              ? `<div class="mt-2 p-2.5 rounded-xl app-subtle border text-xs"><strong>${state.language === "en" ? "Surrendered:" : "Dipasrahkan:"}</strong> ${escapeHTML(j.surrendered)}</div>`
+              : "";
+
+            return `<article class="p-4 rounded-2xl app-subtle border space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-[11px] app-muted font-medium">${escapeHTML(formatDisplayDate(j.date, state.language))} ${mood ? `• ${escapeHTML(mood.emoji)} ${escapeHTML(mood.label)}` : ""}</div>
+                  <h4 class="text-sm sm:text-base font-bold mt-0.5">${escapeHTML(j.title)}</h4>
+                </div>
+                <button type="button" onclick="deleteJournalEntry('${j.id}')" class="text-xs font-bold text-rose-600 dark:text-rose-400 px-2 py-1">✕</button>
+              </div>
+              ${j.body ? `<p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHTML(j.body)}</p>` : ""}
+              ${gratHTML}
+              ${surrHTML}
+            </article>`;
+          })
+          .join("");
+      }
+
+      window.deleteJournalEntry = function (id) {
+        state.journals = state.journals.filter((j) => j.id !== id);
+        saveState();
+        updateJournalArchiveCountLabel();
+        renderJournalArchive();
+      };
+
+      // Affirmation Collection & Focus Mode
+      window.setAffirmationFilter = function (filterName) {
+        affirmationFilter = filterName;
+        document.querySelectorAll(".aff-filter-btn").forEach((btn) => {
+          const active = btn.getAttribute("data-aff-filter") === filterName;
+          btn.className = active
+            ? "aff-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent"
+            : "aff-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border";
+        });
+        renderAffirmationCollection();
+      };
+
+      function getFilteredAffirmations() {
+        if (affirmationFilter === "Fav") return state.affirmations.filter((a) => a.favorite);
+        if (affirmationFilter === "Pagi" || affirmationFilter === "Malam") {
+          return state.affirmations.filter((a) => a.category === affirmationFilter);
+        }
+        return state.affirmations;
+      }
+
+      function renderAffirmationCollection() {
+        const listEl = document.getElementById("affirmationCollectionList");
+        if (!listEl) return;
+        const items = getFilteredAffirmations();
+        if (!items.length) {
+          listEl.innerHTML = `<p class="text-xs app-muted col-span-full py-4 text-center">${state.language === "en" ? "No affirmations in this filter." : "Tidak ada afirmasi pada kategori ini."}</p>`;
+          return;
+        }
+
+        listEl.innerHTML = items
+          .map(
+            (a) => `<div class="p-4 rounded-2xl app-subtle border flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full badge-accent border">${escapeHTML(a.category)}</span>
+                  <button type="button" onclick="toggleAffirmationById('${a.id}')" class="text-sm">${a.favorite ? "❤️" : "🤍"}</button>
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed font-medium">"${escapeHTML(a.text)}"</p>
+              </div>
+              <div class="flex justify-end">
+                <button type="button" onclick="deleteAffirmationById('${a.id}')" class="text-[11px] app-muted hover:text-rose-600">${t("delete")}</button>
+              </div>
+            </div>`
+          )
+          .join("");
+      }
+
+      window.toggleAffirmationById = function (id) {
+        const found = state.affirmations.find((a) => a.id === id);
+        if (found) {
+          found.favorite = !found.favorite;
+          saveState();
+          renderHomeAffirmation();
+          renderAffirmationCollection();
+        }
+      };
+
+      window.deleteAffirmationById = function (id) {
+        if (state.affirmations.length <= 1) {
+          showToast(state.language === "en" ? "Keep at least one affirmation" : "Sisakan minimal satu afirmasi", "error");
+          return;
+        }
+        state.affirmations = state.affirmations.filter((a) => a.id !== id);
+        state.currentAffirmationIndex = 0;
+        saveState();
+        renderHomeAffirmation();
+        renderAffirmationCollection();
+      };
+
+      window.openAffirmationFocusMode = function () {
+        const items = getFilteredAffirmations();
+        if (!items.length) {
+          showToast(state.language === "en" ? "No affirmations available" : "Tidak ada afirmasi untuk difokuskan", "error");
+          return;
+        }
+        let cursor = 0;
+
+        function renderFocusCard() {
+          const item = items[cursor];
+          const liveItem = state.affirmations.find((x) => x.id === item.id) || item;
+          return `
+            <div class="py-4 px-2 text-center space-y-5">
+              <div class="flex items-center justify-between text-xs font-semibold app-muted">
+                <span>${cursor + 1} / ${items.length}</span>
+                <span class="px-2.5 py-0.5 rounded-full badge-accent border">${escapeHTML(liveItem.category)}</span>
+              </div>
+              <blockquote class="text-lg sm:text-xl font-semibold leading-relaxed min-h-[110px] flex items-center justify-center">
+                "${escapeHTML(liveItem.text)}"
+              </blockquote>
+              <div class="flex items-center justify-center gap-3 pt-2">
+                <button type="button" id="affFocusPrev" class="px-4 py-2 rounded-xl text-xs font-bold app-subtle border">← ${state.language === "en" ? "Prev" : "Sebelumnya"}</button>
+                <button type="button" id="affFocusFav" class="px-4 py-2 rounded-xl text-xs font-bold app-subtle border">${liveItem.favorite ? "❤️ Favorit" : "🤍 Favorit"}</button>
+                <button type="button" id="affFocusNext" class="px-4 py-2 rounded-xl text-xs font-bold btn-accent">${state.language === "en" ? "Next" : "Berikutnya"} →</button>
+              </div>
+            </div>
+          `;
+        }
+
+        openModal({
+          title: `${t("focusMode")} — ${t("skyAffirmationCollection")}`,
+          bodyHTML: `<div id="affFocusWrapper">${renderFocusCard()}</div>`,
+          footerHTML: `<button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Close" : "Tutup"}</button>`,
+          onMount() {
+            const wrapper = document.getElementById("affFocusWrapper");
+            function bind() {
+              wrapper.querySelector("#affFocusPrev").addEventListener("click", () => {
+                cursor = (cursor - 1 + items.length) % items.length;
+                wrapper.innerHTML = renderFocusCard();
+                bind();
+              });
+              wrapper.querySelector("#affFocusNext").addEventListener("click", () => {
+                cursor = (cursor + 1) % items.length;
+                wrapper.innerHTML = renderFocusCard();
+                bind();
+              });
+              wrapper.querySelector("#affFocusFav").addEventListener("click", () => {
+                const target = state.affirmations.find((x) => x.id === items[cursor].id);
+                if (target) {
+                  target.favorite = !target.favorite;
+                  saveState();
+                  renderHomeAffirmation();
+                  renderAffirmationCollection();
+                  wrapper.innerHTML = renderFocusCard();
+                  bind();
+                }
+              });
+            }
+            bind();
+          }
+        });
+      };
+
+      // ==================== HAJAT: GOALS & VISION BOARD ====================
+      window.setHajatSubTab = function (sub) {
+        const isVision = sub === "vision";
+        document.getElementById("hajatGoalsPanel")?.classList.toggle("hidden", isVision);
+        document.getElementById("hajatVisionPanel")?.classList.toggle("hidden", !isVision);
+
+        const gBtn = document.getElementById("subTabGoalsBtn");
+        const vBtn = document.getElementById("subTabVisionBtn");
+        if (gBtn && vBtn) {
+          gBtn.className = !isVision ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent" : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border";
+          vBtn.className = isVision ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent" : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border";
+        }
+      };
+
+      let draggedGoalIndex = null;
+
+      function renderGoalsList() {
+        const container = document.getElementById("goalsListContainer");
+        const counter = document.getElementById("goalsFulfilledCounter");
+        const total = state.goals.length;
+        const done = state.goals.filter((g) => g.fulfilled).length;
+        if (counter) counter.textContent = t("fulfilledCounter", { done, total });
+
+        if (!container) return;
+        if (!total) {
+          container.innerHTML = `<p class="text-xs app-muted py-6 text-center">${state.language === "en" ? "No goals yet. Click + Add." : "Belum ada daftar hajat. Klik + Tambah."}</p>`;
+          return;
+        }
+
+        container.innerHTML = state.goals
+          .map(
+            (g, idx) => `<div
+              draggable="true"
+              data-goal-index="${idx}"
+              class="goal-card p-3.5 rounded-2xl app-subtle border flex items-center justify-between gap-3 transition ${g.fulfilled ? "opacity-75" : ""}"
+            >
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <span class="cursor-grab active:cursor-grabbing text-sm app-muted select-none px-1" title="${state.language === "en" ? "Drag to reorder" : "Geser untuk mengurutkan"}">⋮⋮</span>
+                <input type="checkbox" ${g.fulfilled ? "checked" : ""} onchange="toggleGoalFulfilled('${g.id}', this.checked)" class="w-4 h-4 rounded shrink-0 cursor-pointer" />
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs sm:text-sm font-semibold truncate ${g.fulfilled ? "line-through opacity-75" : ""}">${escapeHTML(g.title)}</div>
+                  ${g.dua ? `<div class="text-[11px] app-muted truncate mt-0.5">🤲 ${escapeHTML(g.dua)}</div>` : ""}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openGoalDuaDetailModal('${g.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold app-surface border hover:opacity-85">
+                  🤲 ${state.language === "en" ? "Dua" : "Doa"}
+                </button>
+                <button type="button" onclick="deleteGoalItem('${g.id}')" class="p-1.5 rounded-lg text-xs app-muted hover:text-rose-600">✕</button>
+              </div>
+            </div>`
+          )
+          .join("");
+
+        // Bind drag & drop events
+        container.querySelectorAll(".goal-card").forEach((card) => {
+          card.addEventListener("dragstart", () => {
+            draggedGoalIndex = Number(card.getAttribute("data-goal-index"));
+            card.classList.add("opacity-60");
+          });
+          card.addEventListener("dragend", () => {
+            card.classList.remove("opacity-60");
+            container.querySelectorAll(".goal-card").forEach((c) => c.classList.remove("drag-over"));
+          });
+          card.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            card.classList.add("drag-over");
+          });
+          card.addEventListener("dragleave", () => {
+            card.classList.remove("drag-over");
+          });
+          card.addEventListener("drop", (e) => {
+            e.preventDefault();
+            card.classList.remove("drag-over");
+            const targetIdx = Number(card.getAttribute("data-goal-index"));
+            if (draggedGoalIndex !== null && draggedGoalIndex !== targetIdx) {
+              const moved = state.goals.splice(draggedGoalIndex, 1)[0];
+              state.goals.splice(targetIdx, 0, moved);
+              saveState();
+              renderGoalsList();
+            }
+            draggedGoalIndex = null;
+          });
+        });
+      }
+
+      window.toggleGoalFulfilled = function (goalId, isDone) {
+        const g = state.goals.find((item) => item.id === goalId);
+        if (g) {
+          g.fulfilled = Boolean(isDone);
+          saveState();
+          renderGoalsList();
+          if (g.fulfilled) {
+            showToast(state.language === "en" ? "Alhamdulillah! Marked as fulfilled." : "Alhamdulillah! Hajat ditandai terkabul.", "success");
+          }
+        }
+      };
+
+      window.sortFulfilledToBottom = function () {
+        state.goals.sort((a, b) => Number(a.fulfilled) - Number(b.fulfilled));
+        saveState();
+        renderGoalsList();
+        showToast(state.language === "en" ? "Fulfilled goals moved to bottom" : "Hajat terkabul dipindahkan ke bawah", "info");
+      };
+
+      window.deleteGoalItem = function (goalId) {
+        state.goals = state.goals.filter((item) => item.id !== goalId);
+        saveState();
+        renderGoalsList();
+      };
+
+      window.openAddGoalModal = function () {
+        openModal({
+          title: state.language === "en" ? "Add Goal / Hajat" : "Tambah Goals & Hajat",
+          bodyHTML: `
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Hajat / Goal" : "Hajat / Impian"}</label>
+                <input type="text" id="newGoalTitle" placeholder="${state.language === "en" ? "Write your goal..." : "Tuliskan hajat atau targetmu..."}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Specific Dua" : "Doa Khusus"}</label>
+                <textarea id="newGoalDua" rows="3" placeholder="${state.language === "en" ? "Write specific prayer or intention..." : "Tuliskan doa spesifik untuk hajat ini..."}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none"></textarea>
+              </div>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="saveNewGoalBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Save" : "Simpan"}</button>
+          `,
+          onMount() {
+            document.getElementById("saveNewGoalBtn").addEventListener("click", () => {
+              const title = document.getElementById("newGoalTitle").value.trim();
+              const dua = document.getElementById("newGoalDua").value.trim();
+              if (!title) {
+                showToast(state.language === "en" ? "Please enter a goal title" : "Masukkan judul hajat terlebih dahulu", "error");
+                return;
+              }
+              state.goals.unshift({
+                id: "g_" + Date.now(),
+                title,
+                dua,
+                fulfilled: false
+              });
+              saveState();
+              renderGoalsList();
+              closeAppModal();
+              showToast(state.language === "en" ? "Goal added" : "Hajat baru ditambahkan", "success");
+            });
+          }
+        });
+      };
+
+      window.openGoalDuaDetailModal = function (goalId) {
+        const goal = state.goals.find((g) => g.id === goalId);
+        if (!goal) return;
+        let duaFocusActive = false;
+
+        function renderContent() {
+          return `
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full badge-accent border">
+                  ${goal.fulfilled ? (state.language === "en" ? "Fulfilled" : "Terkabul") : (state.language === "en" ? "In Ikhtiar" : "Dalam Ikhtiar")}
+                </span>
+                <button type="button" id="toggleDuaFocusModeBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold app-subtle border">
+                  ${duaFocusActive ? "📖 " + (state.language === "en" ? "Normal View" : "Tampilan Normal") : "🎯 " + t("focusMode")}
+                </button>
+              </div>
+              <h4 class="font-bold ${duaFocusActive ? "text-lg text-center" : "text-base"}">${escapeHTML(goal.title)}</h4>
+              <div class="p-4 rounded-2xl app-subtle border ${duaFocusActive ? "text-center py-6" : ""}">
+                <div class="text-xs font-bold opacity-75 mb-1.5">${state.language === "en" ? "Specific Dua" : "Doa Khusus"}</div>
+                <p class="${duaFocusActive ? "text-base sm:text-lg font-medium leading-relaxed" : "text-sm leading-relaxed"}">
+                  ${escapeHTML(goal.dua || (state.language === "en" ? "Ya Allah, grant this wish in Your best way and time." : "Ya Allah, kabulkanlah hajat ini dengan cara dan waktu terbaik menurut-Mu."))}
+                </p>
+              </div>
+            </div>
+          `;
+        }
+
+        openModal({
+          title: state.language === "en" ? "Goal Dua & Focus" : "Detail Doa & Mode Fokus Doa",
+          bodyHTML: `<div id="goalDuaModalContainer">${renderContent()}</div>`,
+          footerHTML: `<button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Close" : "Tutup"}</button>`,
+          onMount() {
+            const box = document.getElementById("goalDuaModalContainer");
+            function bind() {
+              box.querySelector("#toggleDuaFocusModeBtn").addEventListener("click", () => {
+                duaFocusActive = !duaFocusActive;
+                box.innerHTML = renderContent();
+                bind();
+              });
+            }
+            bind();
+          }
+        });
+      };
+
+      // Vision Board R3 + Miracles + Sedekah Subuh
+      function renderVisionAndMiracles() {
+        const grid = document.getElementById("visionBoardGrid");
+        if (grid) {
+          if (!state.visions.length) {
+            grid.innerHTML = `<p class="text-xs app-muted col-span-full py-6 text-center">${state.language === "en" ? "No dreams on vision board yet." : "Belum ada impian di Vision Board. Klik + Tambah Impian."}</p>`;
+          } else {
+            grid.innerHTML = state.visions
+              .map((v) => {
+                const preset = VISION_VISUAL_PRESETS[v.category] || VISION_VISUAL_PRESETS["Ibadah & Spiritual"];
+                const visualHTML = v.imageUrl
+                  ? `<img src="${v.imageUrl}" alt="${escapeHTML(v.title)}" class="w-full h-36 object-cover rounded-2xl" onerror="this.style.display='none';" />`
+                  : `<div class="w-full h-36 rounded-2xl bg-gradient-to-br ${preset.gradient} text-white p-4 flex flex-col justify-between">
+                      <span class="text-2xl">${preset.emoji}</span>
+                      <span class="text-xs font-bold tracking-wide uppercase opacity-95">${escapeHTML(preset.caption)}</span>
+                    </div>`;
+
+                return `<div class="p-3.5 rounded-2xl app-subtle border flex flex-col justify-between gap-3">
+                  <div class="space-y-2.5">
+                    ${visualHTML}
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full badge-accent border">${escapeHTML(v.category)}</span>
+                      <button type="button" onclick="deleteVisionCard('${v.id}')" class="text-xs app-muted hover:text-rose-600">✕</button>
+                    </div>
+                    <h4 class="text-sm font-bold leading-snug">${escapeHTML(v.title)}</h4>
+                    <p class="text-xs app-muted leading-relaxed line-clamp-3">${escapeHTML(v.r3Text)}</p>
+                  </div>
+                </div>`;
+              })
+              .join("");
+          }
+        }
+
+        // Miracles list
+        const mirList = document.getElementById("miraclesListContainer");
+        if (mirList) {
+          if (!state.miracles.length) {
+            mirList.innerHTML = `<p class="text-xs app-muted py-4 text-center">${state.language === "en" ? "No miracles logged yet." : "Belum ada catatan keajaiban."}</p>`;
+          } else {
+            mirList.innerHTML = state.miracles
+              .map(
+                (m) => `<div class="p-3 rounded-2xl app-subtle border space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold">${escapeHTML(m.title)}</span>
+                    <span class="text-[11px] app-muted">${escapeHTML(formatShortDate(m.date, state.language))}</span>
+                  </div>
+                  <p class="text-xs app-muted leading-relaxed">${escapeHTML(m.note)}</p>
+                </div>`
+              )
+              .join("");
+          }
+        }
+
+        const subuhEl = document.getElementById("visionSedekahSubuhAmount");
+        if (subuhEl) subuhEl.textContent = formatRupiah(state.sedekahSubuhTotal);
+      }
+
+      window.deleteVisionCard = function (id) {
+        state.visions = state.visions.filter((v) => v.id !== id);
+        saveState();
+        renderVisionAndMiracles();
+      };
+
+      window.openAddVisionModal = function () {
+        let uploadedImg = "";
+        const catOptions = VISION_CATEGORIES.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+
+        openModal({
+          title: t("addDream"),
+          bodyHTML: `
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Category" : "Kategori Impian"}</label>
+                <select id="visCategorySelect" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none">${catOptions}</select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Dream Title" : "Judul Impian"}</label>
+                <input type="text" id="visTitleInput" placeholder="${state.language === "en" ? "e.g., Peaceful home full of blessings" : "Misal: Rumah penuh berkah & ketenangan"}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "R3 Sensory Visualization" : "Narasi Visualisasi Pancaindra (R3)"}</label>
+                <textarea id="visR3Input" rows="3" placeholder="${state.language === "en" ? "Describe sights, sounds, feelings..." : "Gambarkan suasana, rasa syukur, dan ketenangan yang dirasakan..."}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Photo (Optional — uses aesthetic card if empty)" : "Unggah Foto (Opsional — otomatis pakai kartu estetik jika kosong)"}</label>
+                <input type="file" id="visPhotoInput" accept="image/*" class="block w-full text-xs app-muted" />
+              </div>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="saveVisionBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Save" : "Simpan"}</button>
+          `,
+          onMount() {
+            document.getElementById("visPhotoInput").addEventListener("change", (ev) => {
+              const f = ev.target.files?.[0];
+              if (!f) return;
+              if (f.size > 1.8 * 1024 * 1024) {
+                showToast(state.language === "en" ? "Max photo size 1.8MB" : "Ukuran foto maksimal 1.8MB", "error");
+                return;
+              }
+              const reader = new FileReader();
+              reader.onload = () => {
+                uploadedImg = reader.result;
+              };
+              reader.readAsDataURL(f);
+            });
+
+            document.getElementById("saveVisionBtn").addEventListener("click", () => {
+              const category = document.getElementById("visCategorySelect").value;
+              const title = document.getElementById("visTitleInput").value.trim();
+              const r3Text = document.getElementById("visR3Input").value.trim();
+              if (!title) {
+                showToast(state.language === "en" ? "Please enter dream title" : "Masukkan judul impian", "error");
+                return;
+              }
+              state.visions.unshift({
+                id: "v_" + Date.now(),
+                category,
+                title,
+                r3Text: r3Text || title,
+                imageUrl: uploadedImg
+              });
+              saveState();
+              renderVisionAndMiracles();
+              closeAppModal();
+              showToast(state.language === "en" ? "Dream added to Vision Board" : "Impian ditambahkan ke Vision Board", "success");
+            });
+          }
+        });
+      };
+
+      window.openVisionFocusMode = function () {
+        if (!state.visions.length) {
+          showToast(state.language === "en" ? "No vision cards to display" : "Belum ada kartu impian untuk difokuskan", "error");
+          return;
+        }
+        let idx = 0;
+
+        function renderSlide() {
+          const v = state.visions[idx];
+          const preset = VISION_VISUAL_PRESETS[v.category] || VISION_VISUAL_PRESETS["Ibadah & Spiritual"];
+          const mediaHTML = v.imageUrl
+            ? `<img src="${v.imageUrl}" alt="${escapeHTML(v.title)}" class="w-full h-44 object-cover rounded-2xl" />`
+            : `<div class="w-full h-44 rounded-2xl bg-gradient-to-br ${preset.gradient} text-white p-5 flex flex-col justify-between">
+                <span class="text-3xl">${preset.emoji}</span>
+                <span class="text-xs font-bold uppercase tracking-wider">${escapeHTML(preset.caption)}</span>
+              </div>`;
+
+          return `
+            <div class="space-y-4">
+              <div class="flex items-center justify-between text-xs font-bold app-muted">
+                <span>${idx + 1} / ${state.visions.length}</span>
+                <span class="px-2.5 py-0.5 rounded-full badge-accent border">${escapeHTML(v.category)}</span>
+              </div>
+              ${mediaHTML}
+              <h4 class="text-lg font-bold">${escapeHTML(v.title)}</h4>
+              <p class="text-sm leading-relaxed app-muted">${escapeHTML(v.r3Text)}</p>
+              <div class="flex items-center justify-between pt-2">
+                <button type="button" id="visPrevBtn" class="px-4 py-2 rounded-xl text-xs font-bold app-subtle border">← ${state.language === "en" ? "Prev" : "Sebelumnya"}</button>
+                <button type="button" id="visNextBtn" class="px-4 py-2 rounded-xl text-xs font-bold btn-accent">${state.language === "en" ? "Next" : "Berikutnya"} →</button>
+              </div>
+            </div>
+          `;
+        }
+
+        openModal({
+          title: `${t("focusVisualization")} (R3)`,
+          bodyHTML: `<div id="visFocusBox">${renderSlide()}</div>`,
+          footerHTML: `<button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Close" : "Tutup"}</button>`,
+          onMount() {
+            const box = document.getElementById("visFocusBox");
+            function bind() {
+              box.querySelector("#visPrevBtn").addEventListener("click", () => {
+                idx = (idx - 1 + state.visions.length) % state.visions.length;
+                box.innerHTML = renderSlide();
+                bind();
+              });
+              box.querySelector("#visNextBtn").addEventListener("click", () => {
+                idx = (idx + 1) % state.visions.length;
+                box.innerHTML = renderSlide();
+                bind();
+              });
+            }
+            bind();
+          }
+        });
+      };
+
+      window.openAddMiracleModal = function () {
+        openModal({
+          title: t("recordMiracle"),
+          bodyHTML: `
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Miracle / Blessing Title" : "Judul Keajaiban / Pertolongan"}</label>
+                <input type="text" id="mirTitleInput" placeholder="${state.language === "en" ? "e.g., Unexpected help right on time" : "Misal: Pertolongan tepat di saat dibutuhkan"}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Story & Gratitude" : "Cerita & Rasa Syukur"}</label>
+                <textarea id="mirNoteInput" rows="3" placeholder="${state.language === "en" ? "How did Allah help you?" : "Bagaimana Allah menolong dan memudahkan urusanmu?"}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none"></textarea>
+              </div>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="saveMiracleBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Save" : "Simpan"}</button>
+          `,
+          onMount() {
+            document.getElementById("saveMiracleBtn").addEventListener("click", () => {
+              const title = document.getElementById("mirTitleInput").value.trim();
+              const note = document.getElementById("mirNoteInput").value.trim();
+              if (!title && !note) {
+                showToast(state.language === "en" ? "Please write a miracle note" : "Tuliskan catatan keajaiban terlebih dahulu", "error");
+                return;
+              }
+              state.miracles.unshift({
+                id: "mir_" + Date.now(),
+                date: getTodayISO(0),
+                title: title || (state.language === "en" ? "Blessing from Allah" : "Nikmat dari Allah"),
+                note: note || title
+              });
+              saveState();
+              renderVisionAndMiracles();
+              closeAppModal();
+              showToast(state.language === "en" ? "Miracle recorded!" : "Catatan keajaiban tersimpan!", "success");
+            });
+          }
+        });
+      };
+
+      // ==================== TASBIH & KUMPULAN DOA ====================
+      window.setTasbihSubTab = function (sub) {
+        const isDoa = sub === "doa";
+        document.getElementById("tasbihCounterPanel")?.classList.toggle("hidden", isDoa);
+        document.getElementById("tasbihDoaPanel")?.classList.toggle("hidden", !isDoa);
+
+        const tBtn = document.getElementById("subTabTasbihBtn");
+        const dBtn = document.getElementById("subTabDoaBtn");
+        if (tBtn && dBtn) {
+          tBtn.className = !isDoa ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent" : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border";
+          dBtn.className = isDoa ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent" : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold app-subtle border";
+        }
+      };
+
+      function getActiveDhikr() {
+        return state.tasbih.dhikrs.find((d) => d.id === state.tasbih.activeDhikrId) || state.tasbih.dhikrs[0];
+      }
+
+      function renderTasbihUI() {
+        const today = getTodayISO(0);
+        if (state.tasbih.todayDate !== today) {
+          state.tasbih.todayDate = today;
+          state.tasbih.todayCount = 0;
+        }
+
+        const sel = document.getElementById("dhikrSelector");
+        if (sel) {
+          sel.innerHTML = state.tasbih.dhikrs
+            .map((d) => `<option value="${d.id}" ${d.id === state.tasbih.activeDhikrId ? "selected" : ""}>${escapeHTML(d.latin)}</option>`)
+            .join("");
+        }
+
+        const active = getActiveDhikr();
+        if (active) {
+          state.tasbih.activeDhikrId = active.id;
+          const arEl = document.getElementById("tasbihArabicDisplay");
+          const latEl = document.getElementById("tasbihLatinDisplay");
+          const trEl = document.getElementById("dhikrTranslationText");
+          if (arEl) arEl.textContent = active.arabic;
+          if (latEl) latEl.textContent = active.latin;
+          if (trEl) trEl.textContent = active.meaning;
+        }
+
+        const target = state.tasbih.targetCount;
+        const targetText = target === null || target === undefined ? "∞" : String(target);
+        const badge = document.getElementById("currentTargetBadge");
+        const subTarget = document.getElementById("tasbihTargetSubText");
+        if (badge) badge.textContent = targetText;
+        if (subTarget) subTarget.textContent = `/ ${targetText}`;
+
+        const curText = document.getElementById("tasbihCurrentCountText");
+        if (curText) curText.textContent = String(state.tasbih.sessionCount);
+
+        const todayStat = document.getElementById("tasbihTodayStat");
+        const totalStat = document.getElementById("tasbihTotalStat");
+        if (todayStat) todayStat.textContent = String(state.tasbih.todayCount);
+        if (totalStat) totalStat.textContent = String(state.tasbih.totalCount);
+
+        const soundIcon = document.getElementById("tasbihSoundIcon");
+        const soundLbl = document.getElementById("tasbihSoundLabel");
+        if (soundIcon) soundIcon.textContent = state.tasbih.soundEnabled ? "🔊" : "🔇";
+        if (soundLbl) soundLbl.textContent = state.tasbih.soundEnabled ? t("soundOn") : t("soundOff");
+
+        const banner = document.getElementById("tasbihTargetBanner");
+        if (banner) {
+          const reached = target !== null && target > 0 && state.tasbih.sessionCount >= target;
+          banner.classList.toggle("hidden", !reached);
+        }
+      }
+
+      window.selectDhikr = function (id) {
+        state.tasbih.activeDhikrId = id;
+        state.tasbih.sessionCount = 0;
+        saveState();
+        renderTasbihUI();
+      };
+
+      window.setDhikrTarget = function (val) {
+        state.tasbih.targetCount = val === null ? null : Math.max(1, Number(val) || 33);
+        saveState();
+        renderTasbihUI();
+      };
+
+      window.applyCustomTarget = function () {
+        const inp = document.getElementById("customTargetInput");
+        const val = parseInt(inp?.value, 10);
+        if (!val || val < 1) {
+          showToast(state.language === "en" ? "Enter a valid number >= 1" : "Masukkan angka target minimal 1", "error");
+          return;
+        }
+        state.tasbih.targetCount = val;
+        inp.value = "";
+        saveState();
+        renderTasbihUI();
+        showToast(state.language === "en" ? `Target set to ${val}` : `Target hitungan diatur ke ${val}`, "success");
+      };
+
+      window.toggleTasbihSound = function () {
+        state.tasbih.soundEnabled = !state.tasbih.soundEnabled;
+        saveState();
+        renderTasbihUI();
+      };
+
+      window.incrementTasbih = function () {
+        const today = getTodayISO(0);
+        if (state.tasbih.todayDate !== today) {
+          state.tasbih.todayDate = today;
+          state.tasbih.todayCount = 0;
+        }
+        state.tasbih.sessionCount += 1;
+        state.tasbih.todayCount += 1;
+        state.tasbih.totalCount += 1;
+
+        const target = state.tasbih.targetCount;
+        const justReached = target !== null && target > 0 && state.tasbih.sessionCount === target;
+        playGentleTick(justReached);
+
+        saveState();
+        renderTasbihUI();
+      };
+
+      window.continueTasbihCount = function () {
+        document.getElementById("tasbihTargetBanner")?.classList.add("hidden");
+        incrementTasbih();
+      };
+
+      window.resetCurrentSessionCount = function () {
+        state.tasbih.sessionCount = 0;
+        saveState();
+        renderTasbihUI();
+      };
+
+      window.openDhikrModal = function (isEdit = false) {
+        const current = getActiveDhikr();
+        const item = isEdit && current ? current : { arabic: "", latin: "", meaning: "" };
+
+        openModal({
+          title: isEdit ? (state.language === "en" ? "Edit Dhikr" : "Edit Dzikir") : t("newDhikr"),
+          bodyHTML: `
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Latin / Transliteration" : "Bacaan Latin"}</label>
+                <input type="text" id="dhikrLatinInput" value="${escapeHTML(item.latin)}" placeholder="Subhanallah..." class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Arabic Text (Optional)" : "Lafadz Arab (Opsional)"}</label>
+                <input type="text" id="dhikrArabicInput" dir="rtl" value="${escapeHTML(item.arabic)}" placeholder="سُبْحَانَ اللَّهِ" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-base outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Meaning / Translation" : "Arti / Makna"}</label>
+                <input type="text" id="dhikrMeaningInput" value="${escapeHTML(item.meaning)}" placeholder="${state.language === "en" ? "Meaning..." : "Arti dzikir..."}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              </div>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="saveDhikrBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Save" : "Simpan"}</button>
+          `,
+          onMount() {
+            document.getElementById("saveDhikrBtn").addEventListener("click", () => {
+              const latin = document.getElementById("dhikrLatinInput").value.trim();
+              const arabic = document.getElementById("dhikrArabicInput").value.trim();
+              const meaning = document.getElementById("dhikrMeaningInput").value.trim();
+              if (!latin && !arabic) {
+                showToast(state.language === "en" ? "Please enter dhikr text" : "Masukkan bacaan dzikir terlebih dahulu", "error");
+                return;
+              }
+              if (isEdit && current) {
+                current.latin = latin || current.latin;
+                current.arabic = arabic || current.arabic;
+                current.meaning = meaning || current.meaning;
+              } else {
+                const newId = "d_" + Date.now();
+                state.tasbih.dhikrs.push({
+                  id: newId,
+                  latin: latin || arabic,
+                  arabic: arabic || latin,
+                  meaning: meaning || "Dzikir Jalur Langit"
+                });
+                state.tasbih.activeDhikrId = newId;
+                state.tasbih.sessionCount = 0;
+              }
+              saveState();
+              renderTasbihUI();
+              closeAppModal();
+              showToast(state.language === "en" ? "Dhikr saved" : "Dzikir tersimpan", "success");
+            });
+          }
+        });
+      };
+
+      window.deleteCurrentDhikr = function () {
+        if (state.tasbih.dhikrs.length <= 1) {
+          showToast(state.language === "en" ? "Keep at least one dhikr" : "Sisakan minimal satu dzikir", "error");
+          return;
+        }
+        state.tasbih.dhikrs = state.tasbih.dhikrs.filter((d) => d.id !== state.tasbih.activeDhikrId);
+        state.tasbih.activeDhikrId = state.tasbih.dhikrs[0].id;
+        state.tasbih.sessionCount = 0;
+        saveState();
+        renderTasbihUI();
+      };
+
+      // Doa Collection & Dua Focus Mode
+      let doaCategoryFilter = "Semua";
+
+      window.setDoaFilter = function (cat) {
+        doaCategoryFilter = cat;
+        document.querySelectorAll(".doa-cat-btn").forEach((b) => {
+          const active = b.getAttribute("data-doa-cat") === cat;
+          b.className = active
+            ? "doa-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent"
+            : "doa-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold app-subtle border";
+        });
+        renderDoaList();
+      };
+
+      function renderDoaList() {
+        const listEl = document.getElementById("doaListContainer");
+        if (!listEl) return;
+        const items =
+          doaCategoryFilter === "Semua"
+            ? state.doas
+            : state.doas.filter((d) => d.category === doaCategoryFilter);
+
+        if (!items.length) {
+          listEl.innerHTML = `<p class="text-xs app-muted col-span-full py-6 text-center">${state.language === "en" ? "No doa in this category." : "Belum ada doa pada kategori ini."}</p>`;
+          return;
+        }
+
+        listEl.innerHTML = items
+          .map(
+            (d) => `<div class="p-4 rounded-2xl app-subtle border flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full badge-accent border">${escapeHTML(d.category)}</span>
+                  <button type="button" onclick="openDoaFocusModal('${d.id}')" class="text-xs font-bold underline">${t("focusMode")}</button>
+                </div>
+                <h4 class="text-sm font-bold">${escapeHTML(d.title)}</h4>
+                ${d.arabic ? `<p class="text-lg font-bold leading-loose text-right" dir="rtl">${escapeHTML(d.arabic)}</p>` : ""}
+                ${d.latin ? `<p class="text-xs italic font-medium">${escapeHTML(d.latin)}</p>` : ""}
+                <p class="text-xs app-muted leading-relaxed">${escapeHTML(d.meaning)}</p>
+              </div>
+              <div class="flex justify-end pt-1">
+                <button type="button" onclick="deleteDoaItem('${d.id}')" class="text-[11px] app-muted hover:text-rose-600">${t("delete")}</button>
+              </div>
+            </div>`
+          )
+          .join("");
+      }
+
+      window.deleteDoaItem = function (id) {
+        state.doas = state.doas.filter((d) => d.id !== id);
+        saveState();
+        renderDoaList();
+      };
+
+      window.openAddDoaModal = function () {
+        openModal({
+          title: t("addDoa"),
+          bodyHTML: `
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Category" : "Kategori Doa"}</label>
+                <select id="newDoaCat" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none">
+                  <option value="Rezeki & Kelapangan">Rezeki &amp; Kelapangan</option>
+                  <option value="Ketenangan & Solusi">Ketenangan &amp; Solusi</option>
+                  <option value="Hajat & Kemudahan">Hajat &amp; Kemudahan</option>
+                  <option value="Keteguhan Iman">Keteguhan Iman</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Doa Title" : "Judul Doa"}</label>
+                <input type="text" id="newDoaTitle" placeholder="${state.language === "en" ? "Title..." : "Judul doa..."}" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Arabic (Optional)" : "Lafadz Arab (Opsional)"}</label>
+                <input type="text" id="newDoaArabic" dir="rtl" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-base outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Latin (Optional)" : "Bacaan Latin (Opsional)"}</label>
+                <input type="text" id="newDoaLatin" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">${state.language === "en" ? "Meaning / Prayer" : "Arti / Isi Doa"}</label>
+                <textarea id="newDoaMeaning" rows="3" class="w-full px-3.5 py-2.5 rounded-xl app-subtle border text-sm outline-none"></textarea>
+              </div>
+            </div>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="saveNewDoaBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Save" : "Simpan"}</button>
+          `,
+          onMount() {
+            document.getElementById("saveNewDoaBtn").addEventListener("click", () => {
+              const category = document.getElementById("newDoaCat").value;
+              const title = document.getElementById("newDoaTitle").value.trim();
+              const arabic = document.getElementById("newDoaArabic").value.trim();
+              const latin = document.getElementById("newDoaLatin").value.trim();
+              const meaning = document.getElementById("newDoaMeaning").value.trim();
+              if (!title && !meaning) {
+                showToast(state.language === "en" ? "Please enter doa title or meaning" : "Masukkan judul atau isi doa", "error");
+                return;
+              }
+              state.doas.unshift({
+                id: "doa_" + Date.now(),
+                category,
+                title: title || (state.language === "en" ? "Personal Doa" : "Doa Pilihan"),
+                arabic,
+                latin,
+                meaning: meaning || title
+              });
+              saveState();
+              renderDoaList();
+              closeAppModal();
+              showToast(state.language === "en" ? "Doa added" : "Doa baru ditambahkan", "success");
+            });
+          }
+        });
+      };
+
+      window.openDoaFocusModal = function (doaId) {
+        const d = state.doas.find((item) => item.id === doaId);
+        if (!d) return;
+        openModal({
+          title: `${t("focusMode")} — ${d.title}`,
+          bodyHTML: `
+            <div class="py-4 px-2 text-center space-y-4">
+              <span class="text-xs font-bold px-3 py-1 rounded-full badge-accent border">${escapeHTML(d.category)}</span>
+              ${d.arabic ? `<p class="text-2xl sm:text-3xl font-bold leading-loose">${escapeHTML(d.arabic)}</p>` : ""}
+              ${d.latin ? `<p class="text-sm italic font-semibold">${escapeHTML(d.latin)}</p>` : ""}
+              <p class="text-sm leading-relaxed app-muted">${escapeHTML(d.meaning)}</p>
+            </div>
+          `,
+          footerHTML: `<button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">${state.language === "en" ? "Close" : "Tutup"}</button>`
+        });
+      };
+
+      // ==================== SETTINGS: INSTALL GUIDE & DATA MANAGEMENT ====================
+      window.toggleInstallGuide = function () {
+        const content = document.getElementById("installGuideContent");
+        const arrow = document.getElementById("installGuideArrow");
+        if (!content) return;
+        const open = content.classList.contains("hidden");
+        content.classList.toggle("hidden", !open);
+        if (arrow) arrow.textContent = open ? "▴" : "▾";
+      };
+
+      window.loadSampleDemoData = function () {
+        const demo = createDefaultState();
+        const today = getTodayISO(0);
+        demo.profile.name = "Alifia";
+        demo.sedekahTotal = 75000;
+        demo.sedekahSubuhTotal = 35000;
+        demo.amalanChecks[today] = { a1: true, a2: true, a3: true, a6: true, a8: true };
+        demo.goals.push({
+          id: "g_demo_4",
+          title: "Perjalanan umrah penuh berkah bersama keluarga",
+          dua: "Labbaikallahumma labbaik, sampaikan kami ke Baitullah dengan ridha-Mu.",
+          fulfilled: false
+        });
+        demo.visions.push({
+          id: "v_demo_3",
+          category: "Keluarga & Rumah",
+          title: "Ruang Baca & Doa yang Hangat",
+          r3Text: "Cahaya pagi masuk lembut menerangi sudut rumah tempat aku berdoa dan menulis jurnal penuh syukur.",
+          imageUrl: ""
+        });
+        demo.miracles.unshift({
+          id: "mir_demo_2",
+          date: today,
+          title: "Kabar Baik di Tengah Ikhtiar",
+          note: "Alhamdulillah mendapatkan kemudahan tak disangka setelah meluruskan niat dan bersedekah."
+        });
+
+        state = demo;
+        saveState();
+        applyTheme();
+        applyLanguage();
+        showToast(state.language === "en" ? "Sample demo data loaded!" : "Data contoh (demo) berhasil dimuat!", "success");
+      };
+
+      window.exportBackupJSON = function () {
+        try {
+          const jsonStr = JSON.stringify(state, null, 2);
+          const blob = new Blob([jsonStr], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `anys-journal-backup-${getTodayISO(0)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(state.language === "en" ? "Backup file downloaded" : "File cadangan JSON berhasil diunduh", "success");
+        } catch (err) {
+          showToast(state.language === "en" ? "Failed to export backup" : "Gagal mengekspor data cadangan", "error");
+        }
+      };
+
+      window.importBackupJSON = function (event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON");
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            state = loadState();
+            applyTheme();
+            applyLanguage();
+            showToast(state.language === "en" ? "Data restored successfully!" : "Data berhasil dipulihkan!", "success");
+          } catch (err) {
+            showToast(state.language === "en" ? "Invalid JSON backup file" : "File cadangan JSON tidak valid", "error");
+          }
+          event.target.value = "";
+        };
+        reader.readAsText(file);
+      };
+
+      window.openResetDataModal = function () {
+        openModal({
+          title: t("resetData"),
+          bodyHTML: `
+            <p class="text-xs sm:text-sm leading-relaxed">
+              ${state.language === "en"
+                ? "This will reset all journals, goals, tasbih counts, and settings back to default. Make sure you have a backup if needed."
+                : "Tindakan ini akan menghapus seluruh jurnal, hajat, hitungan tasbih, dan pengaturan ke kondisi awal. Pastikan kamu sudah mencadangkan data bila diperlukan."}
+            </p>
+          `,
+          footerHTML: `
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-xl text-xs font-semibold app-subtle border">${state.language === "en" ? "Cancel" : "Batal"}</button>
+            <button type="button" id="confirmResetAllBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700">${t("resetData")}</button>
+          `,
+          onMount() {
+            document.getElementById("confirmResetAllBtn").addEventListener("click", () => {
+              localStorage.removeItem(STORAGE_KEY);
+              state = createDefaultState();
+              saveState();
+              applyTheme();
+              applyLanguage();
+              closeAppModal();
+              showToast(state.language === "en" ? "All data reset to default" : "Seluruh data telah direset ke awal", "info");
+            });
+          }
+        });
+      };
+
+      // ==================== MODAL SYSTEM ====================
+      function openModal({ title, bodyHTML, footerHTML = "", onMount = null }) {
+        const backdrop = document.getElementById("appModalBackdrop");
+        const titleEl = document.getElementById("appModalTitle");
+        const bodyEl = document.getElementById("appModalBody");
+        const footerEl = document.getElementById("appModalFooter");
+
+        if (!backdrop || !titleEl || !bodyEl || !footerEl) return;
+        titleEl.textContent = title || "";
+        bodyEl.innerHTML = bodyHTML || "";
+        footerEl.innerHTML = footerHTML || "";
+        footerEl.classList.toggle("hidden", !footerHTML);
+
+        backdrop.classList.remove("hidden");
+        if (typeof onMount === "function") {
+          onMount();
+        }
+      }
+
+      window.closeAppModal = function () {
+        const backdrop = document.getElementById("appModalBackdrop");
+        if (backdrop) backdrop.classList.add("hidden");
+      };
+
+      // Close modal on backdrop click or Escape key
+      document.addEventListener("click", (e) => {
+        const backdrop = document.getElementById("appModalBackdrop");
+        if (e.target === backdrop) {
+          closeAppModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const backdrop = document.getElementById("appModalBackdrop");
+        const isModalOpen = backdrop && !backdrop.classList.contains("hidden");
+        if (e.key === "Escape" && isModalOpen) {
+          closeAppModal();
+          return;
+        }
+
+        // Keyboard shortcut for Tasbih when on Tasbih tab and not typing in an input/textarea
+        const activeTag = document.activeElement?.tagName?.toLowerCase();
+        const isTyping = activeTag === "input" || activeTag === "textarea" || activeTag === "select";
+        const doaHidden = document.getElementById("tasbihDoaPanel")?.classList.contains("hidden") === false;
+        if (state.activeTab === "tasbih" && !isModalOpen && !isTyping && !doaHidden) {
+          if (e.code === "Space" || e.key === "Enter") {
+            e.preventDefault();
+            incrementTasbih();
+          }
+        }
+      });
+
+      // ==================== RENDER ALL ====================
+      function renderAll() {
+        renderProfileUI();
+        renderCycleUI();
+        renderHomeAffirmation();
+        renderMoodUI();
+        renderAmalanSection();
+        updateJournalArchiveCountLabel();
+        renderJournalArchive();
+        renderAffirmationCollection();
+        renderGoalsList();
+        renderVisionAndMiracles();
+        renderTasbihUI();
+        renderDoaList();
+        updateJournalCounters();
+      }
+
+      // Initialize journal date input default to today
+      const jDateInp = document.getElementById("journalDateInput");
+      if (jDateInp && !jDateInp.value) {
+        jDateInp.value = getTodayISO(0);
+      }
+
+      // Boot application
+      applyTheme();
+      applyLanguage();
+      switchTab(state.activeTab || "beranda");
+    })();
+  </script>
+</body>
+</html>
